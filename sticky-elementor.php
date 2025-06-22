@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sticky Elementor – Free Sticky Container & Header Plugin for Elementor
  * Description: Adds advanced multi-sticky behavior and custom styling options to Elementor containers, including scroll-based activation and multiple sticky sections.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: Bhumi
  * Requires at least: 5.0
  * Requires PHP: 7.2

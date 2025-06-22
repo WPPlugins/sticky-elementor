@@ -1,14 +1,14 @@
 === Sticky Elementor – Free Sticky Container & Header Plugin for Elementor ===
 Contributors: bhumi239
-Tags: elementor, sticky, sticky container, sticky header, scroll effect, animation
+Tags: elementor, sticky container, sticky header, animation
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add sticky scrolling behavior and beautiful animation effects to any Elementor container – works with Flexbox. Perfect for sticky headers, call-to-actions, and animated sections. No coding required!
+Add sticky scroll effects to Elementor containers – great for headers, CTAs & animation on scroll.
 
 == Description ==
 
@@ -62,6 +62,9 @@ Yes. Choose from various animation effects like fade, slide, zoom, and more.
 3. Multiple sticky containers in action with different offsets and styles.
 
 == Changelog ==
+
+= 1.0.7 =
+* Minor code cleanup and structure improvements.
 
 = 1.0.6 =
 * Improved: **JS code structure**, readability, and performance for better long-term maintenance.
