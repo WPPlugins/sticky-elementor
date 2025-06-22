@@ -1,3 +1,8 @@
+body .yes-is-sticky{
+    position: fixed;
+    z-index: 9999;
+}
+
 /* Animation Classes */
 @keyframes fadeIn {
     from { opacity: 0; }

@@ -4,7 +4,7 @@ Tags: elementor, sticky, sticky container, scroll effect, animation
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,14 @@ Yes. Choose from various animation effects like fade, slide, zoom, and more.
 3. Multiple sticky containers in action with different offsets and styles.
 
 == Changelog ==
+
+= 1.0.5 =
+* Fixed: Admin bar height is now properly included in the sticky offset—ensuring perfect alignment when logged in.
+* Improved: Sticky behavior now **fully respects responsive breakpoints** — individual offset, padding, background, and rotation per device (desktop, tablet, mobile).
+* Fixed: Removed conflicting reassignments and streamlined **unit logic** for cleaner and more reliable offset calculations.
+* Enhanced: **Transform handling** now gracefully resets on scroll-out for a smoother user experience.
+* Added: Developer-friendly `console.log()` to trace applied offsets in debug mode.
+* Improved: **JS code structure**, readability, and performance for better long-term maintenance.
 
 = 1.0.4 =
 * Added **animation support** for sticky containers (fadeIn, slide, zoom).

@@ -236,7 +236,6 @@ class SticEl_Widget_Loader {
 				'label_on'           => __( 'Custom', 'sticky-elementor' ),
 				'return_value'       => 'yes',
 				'default'            => 'yes',
-				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
 				'frontend_available' => true,
 			)
 		);
@@ -250,7 +249,7 @@ class SticEl_Widget_Loader {
 				'type'               => \Elementor\Controls_Manager::COLOR,
 				'condition'          => array( 'sticel_ebtn_color' => 'yes' ),
 				'selectors'          => array(
-					'{{WRAPPER}}.yes-is-sticky .elementor-button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}}.widgets-yes-is-sticky .elementor-button' => 'background-color: {{VALUE}};',
 				),
 				'frontend_available' => true,
 			)
@@ -263,7 +262,7 @@ class SticEl_Widget_Loader {
 				'type'               => \Elementor\Controls_Manager::COLOR,
 				'condition'          => array( 'sticel_ebtn_color' => 'yes' ),
 				'selectors'          => array(
-					'{{WRAPPER}}.yes-is-sticky .elementor-button' => 'color: {{VALUE}};',
+					'{{WRAPPER}}.widgets-yes-is-sticky .elementor-button' => 'color: {{VALUE}};',
 				),
 				'frontend_available' => true,
 			)
@@ -276,7 +275,7 @@ class SticEl_Widget_Loader {
 				'type'               => \Elementor\Controls_Manager::COLOR,
 				'condition'          => array( 'sticel_ebtn_color' => 'yes' ),
 				'selectors'          => array(
-					'{{WRAPPER}}.yes-is-sticky .elementor-button' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}}.widgets-yes-is-sticky .elementor-button' => 'border-color: {{VALUE}};',
 				),
 				'frontend_available' => true,
 			)
@@ -296,7 +295,7 @@ class SticEl_Widget_Loader {
 					'unit'   => 'px',
 				),
 				'selectors'          => array(
-					'{{WRAPPER}}.yes-is-sticky .elementor-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}}.widgets-yes-is-sticky .elementor-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'condition'          => array( 'sticel_ebtn_color' => 'yes' ),
 				'frontend_available' => true,
