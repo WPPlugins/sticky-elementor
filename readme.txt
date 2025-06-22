@@ -1,55 +1,69 @@
 === Sticky Elementor ===
 Contributors: bhumi239
-Tags: elementor, sticky, sticky container, scroll effect, custom sticky
+Tags: elementor, sticky, sticky container, scroll effect, animation
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds sticky behavior and custom styling controls to Elementor containers with scroll-based effects and multiple sticky sections support.
+Adds sticky behavior and custom design controls to Elementor containers with scroll-based effects, multiple sticky sections, and animation options.
 
 == Description ==
 
-Sticky Elementor enhances the Elementor Page Builder by adding sticky behavior to containers. With this plugin, you can:
+**Sticky Elementor** enhances the power of Elementor by allowing any container to become a sticky section with full design control and animations. This plugin lets you build eye-catching layouts, floating CTAs, sticky headers, and more — without writing code.
 
-- Enable sticky scrolling for individual Elementor containers.
-- Set top offset, padding, width, background color, and animation class after sticky.
-- Apply sticky effects based on scroll position.
-- Support for multiple sticky containers (top, middle, and bottom) in a single page.
+### 🌟 Key Features
 
-It’s perfect for creating modern, dynamic layouts with sticky headers, sections, or call-to-action blocks.
+- Enable sticky scrolling for any Elementor container
+- Set custom **top offset**, **padding**, **width**, and **background**
+- Apply **rotation effects (X, Y)** on scroll
+- Add **animations** when sticky is activated (e.g., fadeIn, slideInDown)
+- Sticky trigger support (scroll behavior)
+- Multiple sticky containers per page (top, middle, or bottom)
+- Full **responsive control** (desktop, tablet, mobile)
+- Smooth performance with optimized JS/CSS
+
+Perfect for sticky headers, call-to-action blocks, floating toolbars, or animated sections that activate as users scroll.
 
 == Installation ==
 
-1. Upload the plugin folder to the /wp-content/plugins/ directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Open any Elementor page and edit a container.
-4. Go to the "Advanced" tab > "Sticky Settings" section.
-5. Enable and customize your sticky options.
+1. Upload the plugin folder to `/wp-content/plugins/` directory.
+2. Activate the plugin through the ‘Plugins’ screen in WordPress.
+3. Edit any page using Elementor.
+4. Select a container → Go to **Advanced tab → Sticky Settings**.
+5. Enable sticky and customize position, animation, and design.
 
 == Frequently Asked Questions ==
 
-= Does this plugin require Elementor Pro? =
+= Do I need Elementor Pro? =
+No, Sticky Elementor works with the free version of Elementor.
 
-No, it works with the free version of Elementor.
+= Can I create multiple sticky blocks on one page? =
+Yes. Each container can be made sticky independently.
 
-= Will it slow down my website? =
+= Will this affect performance? =
+No. It is lightweight and optimized with minimal JS/CSS.
 
-No. The plugin is lightweight and adds minimal CSS and JavaScript.
-
-= Can I apply sticky to multiple sections on a page? =
-
-Yes, you can enable sticky settings on multiple containers and each will behave independently based on scroll position.
+= Can I apply entrance animations when it becomes sticky? =
+Yes. Choose from various animation effects like fade, slide, zoom, and more.
 
 == Screenshots ==
 
-1. Sticky options inside Elementor container advanced tab.
-2. Sticky section activated on scroll.
-3. Multiple sticky containers example.
+1. Sticky settings inside the Elementor container advanced tab.
+2. Sticky container active on scroll.
+3. Multiple sticky containers in action with different offsets and styles.
 
 == Changelog ==
+
+= 1.0.4 =
+* Added **animation support** for sticky containers (fadeIn, slide, zoom).
+* Fixed **jerk issue** on scroll activation by calculating correct offset.
+* Improved **popover toggle UX** and controls organization.
+* Enhanced JS performance and reduced reflows.
+* Added button styling controls: background, text, border, radius (optional).
+* Added support for **smooth transitions** and additional responsive tweaks.
 
 = 1.0.3 =
 * Minor code cleanup and structure improvements.
@@ -66,8 +80,8 @@ Yes, you can enable sticky settings on multiple containers and each will behave 
 
 == Upgrade Notice ==
 
-= 1.0.1 =
-Recommended update to improve performance and multi-container support.
+= 1.0.4 =
+Highly recommended update for animation support, sticky end control, and performance improvements.
 
 == Credits ==
 
@@ -75,4 +89,5 @@ Developed by Bhumi
 
 == License ==
 
-This plugin is licensed under the GPLv2 or later. See https://www.gnu.org/licenses/gpl-2.0.html for more details.
+This plugin is licensed under the GPLv2 or later.  
+See https://www.gnu.org/licenses/gpl-2.0.html for details.
