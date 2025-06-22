@@ -65,7 +65,7 @@
             var sticky_animation = sticky_settings.sticel_sticky_animation || 'none';
 
 
-            if (window.innerWidth > 1025 ) {
+            if (window.innerWidth > 1025) {
                 sticky_offset = sticky_settings.sticel_sticky_top?.size;
                 sticky_offset_unit = sticky_settings.sticel_sticky_top.unit || 'px';
 
@@ -74,7 +74,7 @@
                     sticky_offset_unit = sticky_settings.sticel_sticky_top.unit || 'px';
                 }
 
-                
+
                 sticky_padding_top = sticky_settings.sticel_sticky_padding?.top || 0,
                     sticky_padding_left = sticky_settings.sticel_sticky_padding?.left || 0,
                     sticky_padding_right = sticky_settings.sticel_sticky_padding?.right || 0,
@@ -143,7 +143,7 @@
 
                 // if (scrollTop > parseInt(sticky_offset)) {
                 if (scrollTop >= originalOffsetTop - sticky_offset) {
-
+                    
                     sticky_container.classList.add('yes-is-sticky');
 
                     sticky_container.classList.remove('sticel-anim-fade-in', 'sticel-anim-slide-up', 'sticel-anim-slide-down', 'sticel-anim-zoom-in', 'sticel-anim-flip-in');
@@ -156,18 +156,22 @@
                     // sticky_container.style.position = 'fixed';
                     // sticky_container.style.zIndex = '9999';
 
-                    sticky_container.style.top = sticky_offset + sticky_offset_unit;
+                    if (sticky_container.classList.contains('yes-is-sticky')) {
+                        sticky_container.style.top = sticky_offset + sticky_offset_unit;
 
-                    sticky_container.style.padding = sticky_padding_top + sticky_padding_unit + ' ' + sticky_padding_right + sticky_padding_unit + ' ' + sticky_padding_bottom + sticky_padding_unit + ' ' + sticky_padding_left + sticky_padding_unit;
+                        sticky_container.style.padding = sticky_padding_top + sticky_padding_unit + ' ' + sticky_padding_right + sticky_padding_unit + ' ' + sticky_padding_bottom + sticky_padding_unit + ' ' + sticky_padding_left + sticky_padding_unit;
 
-                    sticky_container.style.transform = 'rotateX(' + sticky_rotate_x + sticky_rotate_x_unit + ') rotateY(' + sticky_rotate_y + sticky_rotate_y_unit + ')';
+                        sticky_container.style.transform = 'rotateX(' + sticky_rotate_x + sticky_rotate_x_unit + ') rotateY(' + sticky_rotate_y + sticky_rotate_y_unit + ')';
 
-                    sticky_container.style.width = sticky_width + sticky_width_unit;
-                    sticky_container.style.backgroundColor = sticky_bg_color;
+                        sticky_container.style.width = sticky_width + sticky_width_unit;
+                        sticky_container.style.backgroundColor = sticky_bg_color;
+                    }
+
+
 
                 } else {
 
-                    if (sticky_container.classList.contains('yes-is-sticky')) {
+                    // if (sticky_container.classList.contains('yes-is-sticky')) {
                         // placeholder.style.display = 'none';
                         // sticky_container.style.position = '';
                         // sticky_container.style.zIndex = '';
@@ -190,7 +194,7 @@
 
 
                         sticky_container.classList.remove('yes-is-sticky');
-                    }
+                    // }
                 }
             }
 
@@ -209,7 +213,6 @@
 
         window.addEventListener('scroll', WidgetsScrollStickyHandler);
     };
-
 
     $(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction(

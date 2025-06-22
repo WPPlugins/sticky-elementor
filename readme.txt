@@ -1,31 +1,34 @@
-=== Sticky Elementor ===
+=== Sticky Elementor – Free Sticky Container & Header Plugin for Elementor ===
 Contributors: bhumi239
-Tags: elementor, sticky, sticky container, scroll effect, animation
+Tags: elementor, sticky, sticky container, sticky header, scroll effect, animation
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds sticky behavior and custom design controls to Elementor containers with scroll-based effects, multiple sticky sections, and animation options.
+Add sticky scrolling behavior and beautiful animation effects to any Elementor container – works with Flexbox. Perfect for sticky headers, call-to-actions, and animated sections. No coding required!
 
 == Description ==
 
-**Sticky Elementor** enhances the power of Elementor by allowing any container to become a sticky section with full design control and animations. This plugin lets you build eye-catching layouts, floating CTAs, sticky headers, and more — without writing code.
+**Sticky Elementor** enhances Elementor by allowing any container to become sticky – with full design control, scroll effects, and animation options. Whether you're building sticky headers, floating CTAs, or animated sections that trigger on scroll, this plugin makes it simple.
+
+Built for performance and compatibility with Elementor’s new **Flexbox container system**.
 
 ### 🌟 Key Features
 
 - Enable sticky scrolling for any Elementor container
 - Set custom **top offset**, **padding**, **width**, and **background**
 - Apply **rotation effects (X, Y)** on scroll
-- Add **animations** when sticky is activated (e.g., fadeIn, slideInDown)
-- Sticky trigger support (scroll behavior)
+- Add **entrance animations** like fadeIn, slideInDown, zoom
+- **Sticky trigger** support based on scroll position
 - Multiple sticky containers per page (top, middle, or bottom)
 - Full **responsive control** (desktop, tablet, mobile)
-- Smooth performance with optimized JS/CSS
+- Lightweight and optimized – minimal JS & CSS
+- Works with Elementor Flexbox Containers ✅
 
-Perfect for sticky headers, call-to-action blocks, floating toolbars, or animated sections that activate as users scroll.
+🎯 Use it for sticky headers, toolbars, navigation menus, floating promo bars, or smart animated containers.
 
 == Installation ==
 
@@ -39,6 +42,9 @@ Perfect for sticky headers, call-to-action blocks, floating toolbars, or animate
 
 = Do I need Elementor Pro? =
 No, Sticky Elementor works with the free version of Elementor.
+
+= Will it work with Elementor Flexbox containers? =
+Yes! Full support for the new Flexbox layout system.
 
 = Can I create multiple sticky blocks on one page? =
 Yes. Each container can be made sticky independently.
@@ -56,6 +62,9 @@ Yes. Choose from various animation effects like fade, slide, zoom, and more.
 3. Multiple sticky containers in action with different offsets and styles.
 
 == Changelog ==
+
+= 1.0.6 =
+* Improved: **JS code structure**, readability, and performance for better long-term maintenance.
 
 = 1.0.5 =
 * Fixed: Admin bar height is now properly included in the sticky offset—ensuring perfect alignment when logged in.
@@ -88,8 +97,8 @@ Yes. Choose from various animation effects like fade, slide, zoom, and more.
 
 == Upgrade Notice ==
 
-= 1.0.4 =
-Highly recommended update for animation support, sticky end control, and performance improvements.
+= 1.0.5 =
+Highly recommended update for responsive sticky behavior, transform cleanup, and performance improvements.
 
 == Credits ==
 
