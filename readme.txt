@@ -4,7 +4,7 @@ Tags: elementor, sticky container, sticky header, animation
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,9 @@ Yes. Choose from various animation effects like fade, slide, zoom, and more.
 3. Multiple sticky containers in action with different offsets and styles.
 
 == Changelog ==
+
+= 1.0.8 =
+* Minor code cleanup and structure improvements.
 
 = 1.0.7 =
 * Minor code cleanup and structure improvements.

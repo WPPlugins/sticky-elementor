@@ -141,8 +141,8 @@
 
                 var scrollTop = window.scrollY || document.documentElement.scrollTop;
 
-                // if (scrollTop > parseInt(sticky_offset)) {
-                if (scrollTop >= originalOffsetTop - sticky_offset) {
+                if (scrollTop > parseInt(sticky_offset)) { 
+                // if (scrollTop >= originalOffsetTop - sticky_offset) {
                     
                     sticky_container.classList.add('yes-is-sticky');
 
