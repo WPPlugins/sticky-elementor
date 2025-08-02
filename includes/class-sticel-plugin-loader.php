@@ -44,4 +44,5 @@ class StickyElementorPluginLoader {
 		$message = __( 'Sticky Elementor requires the Elementor plugin to be installed and active.', 'sticky-elementor' );
 		printf( '<div class="%1$s"><p>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) );
 	}
+	
 }

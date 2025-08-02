@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Sticky Elementor – Free Sticky Container & Header Plugin for Elementor
- * Description: Adds advanced multi-sticky behavior and custom styling options to Elementor containers, including scroll-based activation and multiple sticky sections.
- * Version: 1.0.8
+ * Plugin Name: Sticky Header, Footer, Section & Logo for Elementor
+ * Description: Make any Elementor header, footer, logo, or section sticky with animations, shrink effects, scroll delay, and responsive controls — no Pro needed.
+ * Version: 1.0.9
  * Author: Bhumi
  * Requires at least: 5.0
  * Requires PHP: 7.2

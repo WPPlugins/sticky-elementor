@@ -151,7 +151,76 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
-
+		$element->add_responsive_control(
+			'hide_on_scroll_down',
+			array(
+				'label'              => __( 'Hide on Scroll Down', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'           => __( 'Yes', 'sticky-elementor' ),
+				'label_off'          => __( 'No', 'sticky-elementor' ),
+				'return_value'       => 'yes',
+				'default'            => '',
+				'frontend_available' => true,
+				'condition'          => array(
+					'sticel_sticky_enabled' => 'yes',
+				),
+			)
+		);
+		$element->add_responsive_control(
+			'sticel_sticky_delay',
+			array(
+				'label'              => __( 'Sticky Delay (px)', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::NUMBER,
+				'min'                => 0,
+				'max'                => 1000,
+				'step'               => 1,
+				'default'            => 0,
+				'frontend_available' => true,
+				'description'        => __( 'Sticky will activate after this scroll value (in px)', 'sticky-elementor' ),
+				'condition'          => array(
+					'sticel_sticky_enabled' => 'yes',
+				),
+			)
+		);
+		$element->add_responsive_control(
+			'sticel_logo_shrink_enabled',
+			array(
+				'label'        => __( 'Shrink Logo on Sticky', 'sticky-elementor' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Yes', 'sticky-elementor' ),
+				'label_off'    => __( 'No', 'sticky-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+				'separator'    => 'before',
+				'condition'    => array(
+					'sticel_sticky_enabled' => 'yes',
+				),
+			)
+		);
+		$element->add_responsive_control(
+			'sticel_logo_shrink_height',
+			array(
+				'label'              => __( 'Shrinked Logo Height (px)', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::SLIDER,
+				'size_units'         => array( 'px' ),
+				'range'              => array(
+					'px' => array(
+						'min'  => 10,
+						'max'  => 500,
+						'step' => 1,
+					),
+				),
+				'default'            => array(
+					'unit' => 'px',
+					'size' => 40,
+				),
+				'selectors'          => array(),
+				'frontend_available' => true,
+				'condition'          => array(
+					'sticel_sticky_enabled' => 'yes',
+				),
+			)
+		);
 		$element->add_control(
 			'sticel_transform_rotate',
 			array(
@@ -226,7 +295,24 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
-
+		$element->add_control(
+			'sticel_sticky_animation',
+			array(
+				'label'              => __( 'Sticky Animation', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::SELECT,
+				'default'            => 'none',
+				'options'            => array(
+					'none'       => __( 'None', 'sticky-elementor' ),
+					'fade-in'    => __( 'Fade In', 'sticky-elementor' ),
+					'slide-up'   => __( 'Slide Up', 'sticky-elementor' ),
+					'slide-down' => __( 'Slide Down', 'sticky-elementor' ),
+					'zoom-in'    => __( 'Zoom In', 'sticky-elementor' ),
+					'flip-in'    => __( 'Flip In', 'sticky-elementor' ),
+				),
+				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
+				'frontend_available' => true,
+			)
+		);
 		$element->add_control(
 			'sticel_ebtn_color',
 			array(
@@ -237,6 +323,7 @@ class SticEl_Widget_Loader {
 				'return_value'       => 'yes',
 				'default'            => 'yes',
 				'frontend_available' => true,
+				'separator'          => 'before',
 			)
 		);
 
@@ -303,26 +390,18 @@ class SticEl_Widget_Loader {
 		);
 
 		$element->end_popover();
-
-		$element->add_control(
-			'sticel_sticky_animation',
-			array(
-				'label'              => __( 'Sticky Animation', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::SELECT,
-				'default'            => 'none',
-				'options'            => array(
-					'none'       => __( 'None', 'sticky-elementor' ),
-					'fade-in'    => __( 'Fade In', 'sticky-elementor' ),
-					'slide-up'   => __( 'Slide Up', 'sticky-elementor' ),
-					'slide-down' => __( 'Slide Down', 'sticky-elementor' ),
-					'zoom-in'    => __( 'Zoom In', 'sticky-elementor' ),
-					'flip-in'    => __( 'Flip In', 'sticky-elementor' ),
-				),
-				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
-				'frontend_available' => true,
-			)
-		);
-
+			$element->add_control(
+				'sticel_instagram_support_notice',
+				array(
+					'type' => \Elementor\Controls_Manager::RAW_HTML,
+					'raw'  => '<div class="sticel-support-notice">
+						<strong>Need Help or Facing Issues?</strong><br>
+						We’re here for you! If something’s not working as expected or you need quick support,<br>
+						send us a message on <a href="https://instagram.com/sticky_elementor" target="_blank">@sticel_support</a>.<br>
+						We usually reply within a few minutes! 💬
+					</div>',
+				)
+			);
 		$element->end_controls_section();
 	}
 
@@ -349,3 +428,15 @@ class SticEl_Widget_Loader {
 
 // Initialize the widget loader.
 SticEl_Widget_Loader::get_instance();
+
+add_action(
+	'elementor/editor/after_enqueue_styles',
+	function () {
+		wp_enqueue_style(
+			'sticel-elementor-admin',
+			STICEL_ASSETS_URL . 'css/sticel-elementor-admin.css',
+			array(),
+			'1.0'
+		);
+	}
+);

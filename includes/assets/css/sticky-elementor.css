@@ -1,8 +1,40 @@
 body .yes-is-sticky{
     position: fixed;
     z-index: 9999;
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.4s ease, opacity 0.4s ease;
 }
 
+body .yes-is-sticky.sticel-hide-on-scroll {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+/* Shadow */
+.sticel-has-shadow {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Fade */
+.sticel-fade-in {
+    animation: fadeInSticky 0.4s ease forwards;
+}
+@keyframes fadeInSticky {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Glow */
+.sticel-glow {
+    box-shadow: 0 0 15px rgba(0, 174, 255, 0.6);
+    transition: box-shadow 0.4s ease;
+}
+
+.sticel-logo-shrink {
+    transition: height 0.3s ease-in-out !important;
+}
 /* Animation Classes */
 @keyframes fadeIn {
     from { opacity: 0; }

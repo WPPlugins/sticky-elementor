@@ -1,34 +1,39 @@
-=== Sticky Elementor – Free Sticky Container & Header Plugin for Elementor ===
+=== Sticky Header, Footer, Section & Logo for Elementor ===
 Contributors: bhumi239
-Tags: elementor, sticky container, sticky header, animation
+Tags: sticky, elementor, sticky header, sticky logo, sticky section
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add sticky scroll effects to Elementor containers – great for headers, CTAs & animation on scroll.
-
+Make any Elementor header, logo, or section sticky — with animations, shrink effects, scroll delay, and responsive control. No Pro required.
 == Description ==
 
-**Sticky Elementor** enhances Elementor by allowing any container to become sticky – with full design control, scroll effects, and animation options. Whether you're building sticky headers, floating CTAs, or animated sections that trigger on scroll, this plugin makes it simple.
+**Sticky Elementor** is a lightweight and powerful plugin that lets you make any Elementor container sticky — including headers, sections, navigation bars, call-to-action blocks, and even logos.
 
-Built for performance and compatibility with Elementor’s new **Flexbox container system**.
+Built for full compatibility with Elementor's **Flexbox container system**, it offers advanced scroll effects, sticky triggers, entrance animations, and responsive visibility.
 
-### 🌟 Key Features
+### 🚀 Key Features
 
-- Enable sticky scrolling for any Elementor container
-- Set custom **top offset**, **padding**, **width**, and **background**
-- Apply **rotation effects (X, Y)** on scroll
-- Add **entrance animations** like fadeIn, slideInDown, zoom
-- **Sticky trigger** support based on scroll position
-- Multiple sticky containers per page (top, middle, or bottom)
+- Make **any container sticky** (top, middle, bottom positions)
+- Sticky **headers**, **logos**, **toolbars**, or **promo bars**
+- Customize **top offset**, **padding**, **background**, **width**
+- Add **entrance animations**: fade, slide, zoom, etc.
+- Add **rotation effects** (X, Y) on scroll
+- Use **sticky trigger** points for scroll-based activation
 - Full **responsive control** (desktop, tablet, mobile)
-- Lightweight and optimized – minimal JS & CSS
-- Works with Elementor Flexbox Containers ✅
+- Works seamlessly with **Elementor Flexbox containers**
+- Optimized with minimal JS & CSS for top performance
+- Built-in support for **shrinking logos** and **logo color change on scroll**
+- Add your **Instagram support contact** for instant help
 
-🎯 Use it for sticky headers, toolbars, navigation menus, floating promo bars, or smart animated containers.
+Whether you're building a sticky header, floating section, or a smart scroll-based container — this plugin makes it fast and easy, **without needing Elementor Pro**.
+
+== Why Use This Plugin? ==
+
+Sticky Elementor helps you easily build advanced sticky effects — like sticky headers, logos, toolbars, or sections — without writing a single line of code. Whether you're building modern UI layouts or interactive call-to-actions, this plugin keeps your elements visible and animated on scroll — perfectly aligned with Elementor’s new Flexbox containers.
 
 == Installation ==
 
@@ -36,32 +41,43 @@ Built for performance and compatibility with Elementor’s new **Flexbox contain
 2. Activate the plugin through the ‘Plugins’ screen in WordPress.
 3. Edit any page using Elementor.
 4. Select a container → Go to **Advanced tab → Sticky Settings**.
-5. Enable sticky and customize position, animation, and design.
+5. Enable sticky and customize options like position, animation, logo shrink, etc.
 
 == Frequently Asked Questions ==
 
-= Do I need Elementor Pro? =
-No, Sticky Elementor works with the free version of Elementor.
+= Does this plugin work with Elementor’s Flexbox Containers? =
+Yes! It's fully compatible and optimized for the Flexbox system.
 
-= Will it work with Elementor Flexbox containers? =
-Yes! Full support for the new Flexbox layout system.
+= Can I use this with free Elementor? =
+Absolutely. No Elementor Pro required.
 
-= Can I create multiple sticky blocks on one page? =
-Yes. Each container can be made sticky independently.
+= Can I make the logo shrink or change color on scroll? =
+Yes — logo shrink and color filter options are included.
 
-= Will this affect performance? =
-No. It is lightweight and optimized with minimal JS/CSS.
+= Will this affect my site’s performance? =
+Not at all. It uses minimal and optimized JavaScript and CSS.
 
-= Can I apply entrance animations when it becomes sticky? =
-Yes. Choose from various animation effects like fade, slide, zoom, and more.
+= Can I show support contact or a help message? =
+Yes — a support notice control lets you add custom help info, like an Instagram DM link.
 
 == Screenshots ==
 
-1. Sticky settings inside the Elementor container advanced tab.
-2. Sticky container active on scroll.
-3. Multiple sticky containers in action with different offsets and styles.
+1. Sticky settings inside Elementor container.
+2. Sticky container active after scrolling.
+3. Logo shrink and color change in action.
+4. Responsive sticky controls for desktop/tablet/mobile.
 
 == Changelog ==
+
+= 1.0.9 =
+* Added: **Shrink Logo on Scroll** – smoothly reduce logo height when sticky activates.
+* Added: **Sticky Delay** – set delay before sticky effect activates.
+* Added: **Hide on Scroll Down** – auto-hide sticky sections when scrolling down.
+* Added: **Logo Color Filter on Sticky** – change image color dynamically with scroll.
+* Added: **User Support Notice** – optional support message with Instagram DM link.
+* Improved: Enhanced UI/UX of Elementor controls for Sticky Settings.
+* Improved: Transition smoothness for logo height and filter changes.
+* Minor bug fixes and performance optimizations.
 
 = 1.0.8 =
 * Minor code cleanup and structure improvements.
@@ -103,8 +119,8 @@ Yes. Choose from various animation effects like fade, slide, zoom, and more.
 
 == Upgrade Notice ==
 
-= 1.0.5 =
-Highly recommended update for responsive sticky behavior, transform cleanup, and performance improvements.
+= 1.0.9 =
+Improves structure and prepares for upcoming sticky logo and color features.
 
 == Credits ==
 

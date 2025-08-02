@@ -37,6 +37,7 @@
                 }
             }
 
+            var logoImages = sticky_container.querySelectorAll('img');
 
             /** Padding */
             var sticky_padding_top = sticky_settings.sticel_sticky_padding?.top || 0,
@@ -64,6 +65,18 @@
             /** Animation */
             var sticky_animation = sticky_settings.sticel_sticky_animation || 'none';
 
+            /** Hide header after scroll */
+            var hide_on_scroll_down = false;
+
+            /** Delay scroll */
+            var stickyDelay = parseInt(sticky_settings.sticel_sticky_delay || 0);
+
+            var lastScrollTop = 0;
+
+
+            /**Shrink Logo */
+
+            var shrinkLogoHeight = sticky_settings.sticel_logo_shrink_height.size;
 
             if (window.innerWidth > 1025) {
                 sticky_offset = sticky_settings.sticel_sticky_top?.size;
@@ -91,6 +104,13 @@
 
                 sticky_bg_color = sticky_settings.sticel_sticky_background || '';
 
+                hide_on_scroll_down = sticky_settings.hide_on_scroll_down === 'yes';
+
+                stickyDelay = sticky_settings.sticel_sticky_delay || 0;
+
+                shrinkLogoHeight = sticky_settings.sticel_logo_shrink_height.size;
+
+
             } else if (window.innerWidth <= 1024 && window.innerWidth > 767) {
                 sticky_offset = sticky_settings.sticel_sticky_top_tablet?.size;
                 sticky_offset_unit = sticky_settings.sticel_sticky_top_tablet?.unit || 'px';
@@ -108,6 +128,12 @@
                 sticky_width_unit = sticky_settings.sticel_sticky_width?.unit || 'px';
 
                 sticky_bg_color = sticky_settings.sticel_sticky_background_tablet || '';
+
+                hide_on_scroll_down = sticky_settings.hide_on_scroll_down_tablet === 'yes';
+
+                stickyDelay = sticky_settings.sticel_sticky_delay_tablet || 0;
+
+                shrinkLogoHeight = sticky_settings.sticel_logo_shrink_height_tablet.size || shrinkLogoHeight;
 
             } else if (window.innerWidth <= 767) {
                 sticky_offset = sticky_settings.sticel_sticky_top_mobile?.size;
@@ -127,12 +153,13 @@
 
                 sticky_bg_color = sticky_settings.sticel_sticky_background_mobile || '';
 
-            }
+                hide_on_scroll_down = sticky_settings.hide_on_scroll_down_mobile === 'yes';
 
-            // var placeholder = document.createElement('div');
-            // placeholder.style.height = sticky_container.offsetHeight + 'px';
-            // placeholder.style.display = 'none';
-            // sticky_container.parentNode.insertBefore(placeholder, sticky_container);
+                stickyDelay = sticky_settings.sticel_sticky_delay_mobile || 0;
+
+                shrinkLogoHeight = sticky_settings.sticel_logo_shrink_height_mobile.size || shrinkLogoHeight;
+
+            }
 
             var originalOffsetTop = sticky_container.offsetTop + sticky_container.getBoundingClientRect().top + window.scrollY - document.documentElement.scrollTop;
 
@@ -141,9 +168,16 @@
 
                 var scrollTop = window.scrollY || document.documentElement.scrollTop;
 
-                if (scrollTop > parseInt(sticky_offset)) { 
+                // if (scrollTop >= originalOffsetTop - parseInt(sticky_offset)) {
+                // if (scrollTop > parseInt(sticky_offset)) {
                 // if (scrollTop >= originalOffsetTop - sticky_offset) {
-                    
+                //  if (scrollTop > 0 && scrollTop >= originalOffsetTop - parseInt(sticky_offset)) {
+                // if (scrollTop > 0 && scrollTop >= originalOffsetTop - parseInt(sticky_offset) + stickyDelay) {
+                // if (scrollTop > 0 && scrollTop >= originalOffsetTop - parseInt(sticky_offset) + parseInt(stickyDelay)) {
+
+                if (scrollTop > parseInt(stickyDelay)) {
+
+
                     sticky_container.classList.add('yes-is-sticky');
 
                     sticky_container.classList.remove('sticel-anim-fade-in', 'sticel-anim-slide-up', 'sticel-anim-slide-down', 'sticel-anim-zoom-in', 'sticel-anim-flip-in');
@@ -151,10 +185,6 @@
                     if (sticky_animation !== 'none') {
                         sticky_container.classList.add('sticel-anim-' + sticky_animation);
                     }
-
-                    // placeholder.style.display = 'block';
-                    // sticky_container.style.position = 'fixed';
-                    // sticky_container.style.zIndex = '9999';
 
                     if (sticky_container.classList.contains('yes-is-sticky')) {
                         sticky_container.style.top = sticky_offset + sticky_offset_unit;
@@ -167,38 +197,63 @@
                         sticky_container.style.backgroundColor = sticky_bg_color;
                     }
 
+                    if (hide_on_scroll_down) {
+                        if (scrollTop > lastScrollTop) {
+                            sticky_container.classList.add('sticel-hide-on-scroll');
+                        } else {
+                            sticky_container.classList.remove('sticel-hide-on-scroll');
+                        }
+                        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                    }
 
+                    logoImages.forEach(function (img) {
+                        // Store original height if needed later
+                        if (!img.dataset.originalHeight) {
+                            img.dataset.originalHeight = img.offsetHeight;
+                        }
+
+                        // Add shrink class on sticky
+                        if (!img.classList.contains('sticel-logo-shrink')) {
+                            img.classList.add('sticel-logo-shrink');
+                            img.style.removeProperty('height');
+                        }
+
+                        // Apply new height with !important
+                        img.style.setProperty('height', shrinkLogoHeight + 'px', 'important');
+
+                    });
 
                 } else {
 
-                    // if (sticky_container.classList.contains('yes-is-sticky')) {
-                        // placeholder.style.display = 'none';
-                        // sticky_container.style.position = '';
-                        // sticky_container.style.zIndex = '';
-                        sticky_container.style.top = '';
-                        sticky_container.style.padding = '';
+                    sticky_container.style.top = '';
+                    sticky_container.style.padding = '';
 
-                        sticky_container.style.transform = '';
-                        sticky_container.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                    sticky_container.style.transform = '';
+                    sticky_container.style.transform = 'rotateX(0deg) rotateY(0deg)';
 
-                        sticky_container.style.width = '';
-                        sticky_container.style.backgroundColor = '';
+                    sticky_container.style.width = '';
+                    sticky_container.style.backgroundColor = '';
 
-                        sticky_container.classList.remove(
-                            'sticel-anim-fade-in',
-                            'sticel-anim-slide-up',
-                            'sticel-anim-slide-down',
-                            'sticel-anim-zoom-in',
-                            'sticel-anim-flip-in'
-                        );
+                    sticky_container.classList.remove(
+                        'sticel-anim-fade-in',
+                        'sticel-anim-slide-up',
+                        'sticel-anim-slide-down',
+                        'sticel-anim-zoom-in',
+                        'sticel-anim-flip-in'
+                    );
 
+                    logoImages.forEach(function (img) {
+                        img.classList.remove('sticel-logo-shrink');
+                        img.style.removeProperty('height');
+                    });
 
-                        sticky_container.classList.remove('yes-is-sticky');
+                    sticky_container.classList.remove('yes-is-sticky');
                     // }
                 }
             }
 
             window.addEventListener('scroll', onScrollStickyHandler);
+            onScrollStickyHandler();
         }
 
         function WidgetsScrollStickyHandler() {
@@ -211,7 +266,45 @@
             }
         }
 
+        function hexToHue(hex) {
+            const r = parseInt(hex.substr(1, 2), 16) / 255;
+            const g = parseInt(hex.substr(3, 2), 16) / 255;
+            const b = parseInt(hex.substr(5, 2), 16) / 255;
+
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h;
+            if (max === min) {
+                h = 0;
+            } else if (max === r) {
+                h = (60 * ((g - b) / (max - min)) + 360) % 360;
+            } else if (max === g) {
+                h = (60 * ((b - r) / (max - min)) + 120) % 360;
+            } else {
+                h = (60 * ((r - g) / (max - min)) + 240) % 360;
+            }
+            return Math.round(h);
+        }
+
+
         window.addEventListener('scroll', WidgetsScrollStickyHandler);
+
+        // function getStickyDelayByDevice(settings) {
+        //     var device = 'desktop';
+        //     if (window.innerWidth <= 767) {
+        //         device = 'mobile';
+        //     } else if (window.innerWidth <= 1024) {
+        //         device = 'tablet';
+        //     }
+
+        //     var delaySetting = settings.sticel_sticky_delay;
+
+        //     if (typeof delaySetting === 'object' && delaySetting !== null) {
+        //         return parseInt(delaySetting[device]) || 0;
+        //     }
+
+        //     return parseInt(delaySetting) || 0;
+        // }
+
     };
 
     $(window).on('elementor/frontend/init', function () {
