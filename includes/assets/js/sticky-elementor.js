@@ -285,25 +285,27 @@
             return Math.round(h);
         }
 
-
         window.addEventListener('scroll', WidgetsScrollStickyHandler);
 
-        // function getStickyDelayByDevice(settings) {
-        //     var device = 'desktop';
-        //     if (window.innerWidth <= 767) {
-        //         device = 'mobile';
-        //     } else if (window.innerWidth <= 1024) {
-        //         device = 'tablet';
-        //     }
+        const backToTop = document.getElementById("sticky-back-to-top");
 
-        //     var delaySetting = settings.sticel_sticky_delay;
+        if (backToTop) {
+            window.addEventListener("scroll", () => {
+                backToTop.style.display = window.scrollY > 300 ? "flex" : "none";
+            });
 
-        //     if (typeof delaySetting === 'object' && delaySetting !== null) {
-        //         return parseInt(delaySetting[device]) || 0;
-        //     }
+            backToTop.addEventListener("click", () => {
+                backToTop.classList.add("clicked-animation");
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+                setTimeout(() => {
+                    backToTop.classList.remove("clicked-animation");
+                }, 500);
+            });
+        }
 
-        //     return parseInt(delaySetting) || 0;
-        // }
 
     };
 

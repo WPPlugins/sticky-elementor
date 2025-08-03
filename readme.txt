@@ -1,14 +1,14 @@
-=== Sticky Header, Footer, Section & Logo for Elementor ===
+=== Sticky Header, Footer, Section, Logo & Back to Top Button for Elementor ===
 Contributors: bhumi239
 Tags: sticky, elementor, sticky header, sticky logo, sticky section
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Make any Elementor header, logo, or section sticky — with animations, shrink effects, scroll delay, and responsive control. No Pro required.
+Make any Elementor header, logo, or section sticky with animations, scroll effects, and responsive control. No Pro required.
 == Description ==
 
 **Sticky Elementor** is a lightweight and powerful plugin that lets you make any Elementor container sticky — including headers, sections, navigation bars, call-to-action blocks, and even logos.
@@ -17,6 +17,7 @@ Built for full compatibility with Elementor's **Flexbox container system**, it o
 
 ### 🚀 Key Features
 
+- Add a customizable **Back to Top** button with scroll animation
 - Make **any container sticky** (top, middle, bottom positions)
 - Sticky **headers**, **logos**, **toolbars**, or **promo bars**
 - Customize **top offset**, **padding**, **background**, **width**
@@ -68,6 +69,11 @@ Yes — a support notice control lets you add custom help info, like an Instagra
 4. Responsive sticky controls for desktop/tablet/mobile.
 
 == Changelog ==
+
+= 1.0.10 =
+* Added: **Back to Top Button** – show a scroll-to-top icon with animations and styles.
+* Improved: JS handling for sticky behaviors.
+* Fixed: Minor styling issues for sticky icons and buttons.
 
 = 1.0.9 =
 * Added: **Shrink Logo on Scroll** – smoothly reduce logo height when sticky activates.
