@@ -47,8 +47,6 @@ class SticEl_Widget_Loader {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
 		// add_action( 'elementor/frontend/widget/before_render', array( $this, 'sticky_render' ), 10, 1 );
 		add_action( 'elementor/frontend/container/before_render', array( $this, 'sticky_render' ), 10, 1 );
-
-
 	}
 
 	/**
@@ -223,7 +221,8 @@ class SticEl_Widget_Loader {
 				'selectors'          => array(),
 				'frontend_available' => true,
 				'condition'          => array(
-					'sticel_sticky_enabled' => 'yes',
+					'sticel_sticky_enabled'      => 'yes',
+					'sticel_logo_shrink_enabled' => 'yes',
 				),
 			)
 		);
@@ -397,35 +396,35 @@ class SticEl_Widget_Loader {
 		$element->end_popover();
 		$element->add_control(
 			'sticky_back_to_top',
-			[
-				'label' => __('Enable Back to Top', 'sticky-elementor'),
-				'type'  => \Elementor\Controls_Manager::SWITCHER,
+			array(
+				'label'   => __( 'Enable Back to Top', 'sticky-elementor' ),
+				'type'    => \Elementor\Controls_Manager::SWITCHER,
 				'default' => 'no',
-			]
+			)
 		);
 		$element->add_control(
 			'sticky_notice',
-			[
+			array(
 				'type'        => \Elementor\Controls_Manager::NOTICE,
 				'notice_type' => 'info',
 				'dismissible' => true,
 				'content'     => esc_html__( 'Note: This button appears only on the frontend.', 'sticky-elementor' ),
-				'condition'   => [
+				'condition'   => array(
 					'sticky_back_to_top' => 'yes',
-				],
-			]
+				),
+			)
 		);
 		$element->add_control(
 			'sticky_back_to_top_icon',
-			[
-				'label' => __('Icon', 'sticky-elementor'),
-				'type' => \Elementor\Controls_Manager::ICONS,
-				'default' => [
-					'value' => 'fas fa-arrow-up',
+			array(
+				'label'     => __( 'Icon', 'sticky-elementor' ),
+				'type'      => \Elementor\Controls_Manager::ICONS,
+				'default'   => array(
+					'value'   => 'fas fa-arrow-up',
 					'library' => 'fa-solid',
-				],
-				'condition' => ['sticky_back_to_top' => 'yes'],
-			]
+				),
+				'condition' => array( 'sticky_back_to_top' => 'yes' ),
+			)
 		);
 		$element->add_control(
 			'sticel_icon_padding',
@@ -441,104 +440,104 @@ class SticEl_Widget_Loader {
 					'unit'   => 'px',
 				),
 				'condition'          => array( 'sticky_back_to_top' => 'yes' ),
-				'selectors' => [
+				'selectors'          => array(
 					'.sticky-back-to-top' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
+				),
 				'frontend_available' => true,
 			)
 		);
 		$element->add_control(
 			'sticky_back_to_top_icon_width',
-			[
-				'label' => __( 'Width', 'sticky-elementor' ),
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'size_units' => [ 'px', 'em', '%' ],
-				'range' => [
-					'px' => [
+			array(
+				'label'      => __( 'Width', 'sticky-elementor' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em', '%' ),
+				'range'      => array(
+					'px' => array(
 						'min' => 10,
 						'max' => 200,
-					],
-					'em' => [
+					),
+					'em' => array(
 						'min' => 1,
 						'max' => 10,
-					],
-				],
-				'default' => [
+					),
+				),
+				'default'    => array(
 					'size' => 20,
 					'unit' => 'px',
-				],
-				'condition' => ['sticky_back_to_top' => 'yes'],
-				'selectors' => [
+				),
+				'condition'  => array( 'sticky_back_to_top' => 'yes' ),
+				'selectors'  => array(
 					'.sticky-back-to-top svg' => 'width: {{SIZE}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 		$element->add_control(
 			'sticky_back_to_top_icon_height',
-			[
-				'label' => __( 'Height', 'sticky-elementor' ),
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'size_units' => [ 'px', 'em', '%' ],
-				'range' => [
-					'px' => [
+			array(
+				'label'      => __( 'Height', 'sticky-elementor' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em', '%' ),
+				'range'      => array(
+					'px' => array(
 						'min' => 10,
 						'max' => 200,
-					],
-					'em' => [
+					),
+					'em' => array(
 						'min' => 1,
 						'max' => 10,
-					],
-				],
-				'default' => [
+					),
+				),
+				'default'    => array(
 					'size' => 20,
 					'unit' => 'px',
-				],
-				'condition' => ['sticky_back_to_top' => 'yes'],
-				'selectors' => [
+				),
+				'condition'  => array( 'sticky_back_to_top' => 'yes' ),
+				'selectors'  => array(
 					'.sticky-back-to-top svg' => 'height: {{SIZE}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 		$element->add_control(
 			'sticky_back_to_top_color',
-			[
-				'label' => __('Icon Color', 'sticky-elementor'),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
+			array(
+				'label'     => __( 'Icon Color', 'sticky-elementor' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}} .sticky-back-to-top i' => 'color: {{VALUE}};',
-				],
-				'condition' => ['sticky_back_to_top' => 'yes'],
-			]
+				),
+				'condition' => array( 'sticky_back_to_top' => 'yes' ),
+			)
 		);
 		$element->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
-				'name'     => 'sticky_btn_background',
-				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '.sticky-back-to-top',
-				'fields_options' => [
-			'background' => [
-				'default' => 'classic',
-			],
-			'color' => [
-					'default' => '#6c40daad',
-				],
-			],
-				'condition' => ['sticky_back_to_top' => 'yes'],
+				'name'           => 'sticky_btn_background',
+				'types'          => array( 'classic', 'gradient' ),
+				'selector'       => '.sticky-back-to-top',
+				'fields_options' => array(
+					'background' => array(
+						'default' => 'classic',
+					),
+					'color'      => array(
+						'default' => '#6c40daad',
+					),
+				),
+				'condition'      => array( 'sticky_back_to_top' => 'yes' ),
 			)
 		);
 		$element->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'     => 'sticky_btn_border',
-				'label'    => esc_html__( 'Border', 'sticky-elementor' ),
-				'selector' => '.sticky-back-to-top',
-				'fields_options' => [
-					'color' => [
+				'name'           => 'sticky_btn_border',
+				'label'          => esc_html__( 'Border', 'sticky-elementor' ),
+				'selector'       => '.sticky-back-to-top',
+				'fields_options' => array(
+					'color' => array(
 						'default' => '#6c40dad6',
-					],
-				],
-				'condition' => ['sticky_back_to_top' => 'yes'],
+					),
+				),
+				'condition'      => array( 'sticky_back_to_top' => 'yes' ),
 			)
 		);
 		$element->add_control(
@@ -555,33 +554,33 @@ class SticEl_Widget_Loader {
 					'unit'   => 'px',
 				),
 				'condition'          => array( 'sticky_back_to_top' => 'yes' ),
-				'selectors' => [
+				'selectors'          => array(
 					'.sticky-back-to-top' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
+				),
 				'frontend_available' => true,
 			)
 		);
 		$element->add_control(
 			'sticky_back_to_top_hover_text',
-			[
-				'label' => __('Hover Text', 'sticky-elementor'),
-				'type' => \Elementor\Controls_Manager::TEXT,
-				'default' => __('Back to Top', 'sticky-elementor'),
-				'condition' => ['sticky_back_to_top' => 'yes'],
-			]
+			array(
+				'label'     => __( 'Hover Text', 'sticky-elementor' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => __( 'Back to Top', 'sticky-elementor' ),
+				'condition' => array( 'sticky_back_to_top' => 'yes' ),
+			)
 		);
 		$element->add_control(
-				'sticel_instagram_support_notice',
-				array(
-					'type' => \Elementor\Controls_Manager::RAW_HTML,
-					'raw'  => '<div class="sticel-support-notice">
+			'sticel_instagram_support_notice',
+			array(
+				'type' => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'  => '<div class="sticel-support-notice">
 						<strong>Need Help or Facing Issues?</strong><br>
 						We’re here for you! If something’s not working as expected or you need quick support,<br>
 						send us a message on <a href="https://instagram.com/sticky_elementor" target="_blank">@sticky_support</a>.<br>
 						We usually reply within a few minutes! 💬
 					</div>',
-				)
-			);
+			)
+		);
 		$element->end_controls_section();
 	}
 
@@ -591,29 +590,27 @@ class SticEl_Widget_Loader {
 	 *
 	 * @version 1.1
 	 */
-public function sticky_render( $widget ) {
-	$settings = $widget->get_settings_for_display();
+	public function sticky_render( $widget ) {
+		$settings = $widget->get_settings_for_display();
 
-	if ( isset( $settings['sticky_back_to_top'] ) && $settings['sticky_back_to_top'] === 'yes' ) {
+		if ( isset( $settings['sticky_back_to_top'] ) && $settings['sticky_back_to_top'] === 'yes' ) {
 
-		if ( ! empty( $settings['sticky_back_to_top_icon']['value'] ) ) {
-			ob_start();
-			\Elementor\Icons_Manager::render_icon( $settings['sticky_back_to_top_icon'], array( 'aria-hidden' => 'true' ) );
-			$icons = ob_get_contents();
-			ob_end_clean();
-		}
+			if ( ! empty( $settings['sticky_back_to_top_icon']['value'] ) ) {
+				ob_start();
+				\Elementor\Icons_Manager::render_icon( $settings['sticky_back_to_top_icon'], array( 'aria-hidden' => 'true' ) );
+				$icons = ob_get_clean(); // cleaner version
+			}
 
-		echo '<div id="sticky-back-to-top" class="sticky-back-to-top"';
+			echo '<div id="sticky-back-to-top" class="sticky-back-to-top"';
 			if ( ! empty( $settings['sticky_back_to_top_hover_text'] ) ) {
 				echo ' title="' . esc_attr( $settings['sticky_back_to_top_hover_text'] ) . '"';
 			}
-			echo '<span class="sticky-back-inner">' . esc_html($icons) . '</span>';
-		echo '</div>';
+			echo '>'; // Close opening div
+
+			echo '<span class="sticky-back-inner">' . $icons . '</span>';
+			echo '</div>';
+		}
 	}
-}
-
-
-
 
 	/**
 	 * Enqueue frontend JavaScript.

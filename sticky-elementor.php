@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sticky Header, Footer, Section, Logo & Back to Top Button for Elementor
  * Description: Make any Elementor header, footer, logo, or section sticky with animations, shrink effects, scroll delay, and responsive controls — no Pro needed.
- * Version: 1.0.10
+ * Version: 1.0.11
  * Author: Bhumi
  * Requires at least: 5.0
  * Requires PHP: 7.2
@@ -28,6 +28,8 @@ define( 'STICEL_ASSETS_URL', STICEL_URL . 'includes/assets/' );
 
 // Load the main loader class.
 require_once STICEL_PATH . 'includes/class-sticel-plugin-loader.php';
+require_once STICEL_PATH . 'includes/deactivation-feedback.php';
+
 
 /**
  * Initialize plugin.
@@ -39,3 +41,22 @@ function sticel_plugin_loader_init() {
 	}
 }
 add_action( 'plugins_loaded', 'sticel_plugin_loader_init' );
+
+function se_enqueue_feedback_scripts($hook) {
+    if ($hook !== 'plugins.php') {
+        return;
+    }
+
+    $se_plugin_version = '1.0.11';
+
+    wp_enqueue_script('se-firebase-app', STICEL_ASSETS_URL . 'js/firebase-app-compat.js', [], $se_plugin_version, true);
+    wp_enqueue_script('se-firebase-firestore', STICEL_ASSETS_URL . 'js/firebase-firestore-compat.js', ['se-firebase-app'], $se_plugin_version, true);
+    wp_enqueue_script('se-feedback-script', STICEL_ASSETS_URL . 'js/se-feedback.js', ['se-firebase-firestore'], $se_plugin_version, true);
+
+    wp_localize_script('se-feedback-script', 'se_feedback_vars', [
+        'site_url' => esc_url(site_url()),
+    ]);
+}
+add_action('admin_enqueue_scripts', 'se_enqueue_feedback_scripts');
+
+
