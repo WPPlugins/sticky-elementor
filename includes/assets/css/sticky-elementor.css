@@ -33,7 +33,9 @@ body .yes-is-sticky.sticel-hide-on-scroll {
 }
 
 .sticel-logo-shrink {
-    transition: height 0.3s ease-in-out !important;
+    transition: height 0.3s ease;
+    width: auto;
+    display: block;
 }
 /* Animation Classes */
 @keyframes fadeIn {

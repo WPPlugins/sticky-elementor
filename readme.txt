@@ -4,7 +4,7 @@ Tags: sticky, elementor, sticky header, sticky logo, sticky section
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,10 @@ Yes — a support notice control lets you add custom help info, like an Instagra
 4. Responsive sticky controls for desktop/tablet/mobile.
 
 == Changelog ==
+
+= 1.0.12 =
+* Fixed smooth animation issue for shrink logo
+* Fixed console error issue
 
 = 1.0.11 =
 * Added "Deactivation Feedback"

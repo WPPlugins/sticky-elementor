@@ -76,7 +76,7 @@
 
             /**Shrink Logo */
 
-            var shrinkLogoHeight = sticky_settings.sticel_logo_shrink_height.size;
+            var shrinkLogoHeight = sticky_settings?.sticel_logo_shrink_height?.size
 
             if (window.innerWidth > 1025) {
                 sticky_offset = sticky_settings.sticel_sticky_top?.size;
@@ -108,7 +108,7 @@
 
                 stickyDelay = sticky_settings.sticel_sticky_delay || 0;
 
-                shrinkLogoHeight = sticky_settings.sticel_logo_shrink_height.size;
+                shrinkLogoHeight = sticky_settings?.sticel_logo_shrink_height?.size;
 
 
             } else if (window.innerWidth <= 1024 && window.innerWidth > 767) {
@@ -133,7 +133,7 @@
 
                 stickyDelay = sticky_settings.sticel_sticky_delay_tablet || 0;
 
-                shrinkLogoHeight = sticky_settings.sticel_logo_shrink_height_tablet.size || shrinkLogoHeight;
+                shrinkLogoHeight = sticky_settings?.sticel_logo_shrink_height_tablet?.size || shrinkLogoHeight;
 
             } else if (window.innerWidth <= 767) {
                 sticky_offset = sticky_settings.sticel_sticky_top_mobile?.size;
@@ -157,7 +157,7 @@
 
                 stickyDelay = sticky_settings.sticel_sticky_delay_mobile || 0;
 
-                shrinkLogoHeight = sticky_settings.sticel_logo_shrink_height_mobile.size || shrinkLogoHeight;
+                shrinkLogoHeight = sticky_settings?.sticel_logo_shrink_height_mobile?.size || shrinkLogoHeight;
 
             }
 
@@ -207,21 +207,20 @@
                     }
 
                     logoImages.forEach(function (img) {
-                        // Store original height if needed later
                         if (!img.dataset.originalHeight) {
                             img.dataset.originalHeight = img.offsetHeight;
                         }
 
-                        // Add shrink class on sticky
-                        if (!img.classList.contains('sticel-logo-shrink')) {
-                            img.classList.add('sticel-logo-shrink');
-                            img.style.removeProperty('height');
-                        }
+                        img.classList.add('sticel-logo-shrink');
 
-                        // Apply new height with !important
-                        img.style.setProperty('height', shrinkLogoHeight + 'px', 'important');
+                        img.style.height = img.dataset.originalHeight + 'px';
 
+                        img.offsetHeight;
+
+                        img.style.height = shrinkLogoHeight + 'px';
                     });
+
+
 
                 } else {
 
@@ -243,12 +242,14 @@
                     );
 
                     logoImages.forEach(function (img) {
-                        img.classList.remove('sticel-logo-shrink');
-                        img.style.removeProperty('height');
+                        const originalHeight = img.dataset.originalHeight;
+
+                        img.classList.add('sticel-logo-shrink');
+
+                        img.style.height = originalHeight + 'px';
                     });
 
                     sticky_container.classList.remove('yes-is-sticky');
-                    // }
                 }
             }
 
