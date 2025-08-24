@@ -53,10 +53,8 @@ class SticEl_Widget_Loader {
 	 */
 	public function __construct() {
 		add_action( 'elementor/element/container/section_layout/after_section_end', array( $this, 'add_sticky_controls' ), 10, 2 );
-		add_action( 'elementor/element/section/section_layout/after_section_end', array( $this, 'add_sticky_controls' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
 		add_action( 'elementor/frontend/container/before_render', array( $this, 'sticky_render' ), 10, 1 );
-		add_action( 'elementor/frontend/section/before_render', array( $this, 'sticky_render' ), 10, 1 );
 		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'elementor_admin_assets' ), 10, 1 );
 	}
 
@@ -233,6 +231,15 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
+		$element->add_responsive_control(
+			'sticel_sticky_background',
+			array(
+				'label'              => __( 'Background Color', 'sticky-elementor' ),
+				'type'               => Controls_Manager::COLOR,
+				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
+				'frontend_available' => true,
+			)
+		);
 		$element->end_controls_section();
 
 		$element->start_controls_section(
@@ -295,15 +302,16 @@ class SticEl_Widget_Loader {
 			)
 		);
 		$element->end_controls_section();
+
 		$element->start_controls_section(
-			'section_sticky_animation',
+			'section_sticky_effects',
 			array(
-				'label' => __( 'Sticky Animation', 'sticky-elementor' ),
+				'label' => __( 'Sticky Effects', 'sticky-elementor' ),
 				'tab'   => Controls_Manager::TAB_ADVANCED,
 			)
 		);
 		$element->add_control(
-			'sticky_animetion_notice_one',
+			'sticky_logo_notice_one',
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
 				'raw'             => '<div style="font-size:13px;">
@@ -415,113 +423,8 @@ class SticEl_Widget_Loader {
 					'size' => 300,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}}.yes-is-sticky, {{WRAPPER}}.adv-sticky-elementor' => 'transition: all {{SIZE}}{{UNIT}} ease-in-out;',
+					'{{WRAPPER}}.widgets-yes-is-sticky, {{WRAPPER}}.adv-sticky-elementor' => 'transition: all {{SIZE}}{{UNIT}} ease-in-out;',
 				),
-			)
-		);
-		$element->end_controls_section();
-		$element->start_controls_section(
-			'section_sticky_effects',
-			array(
-				'label' => __( 'Sticky Effects', 'sticky-elementor' ),
-				'tab'   => Controls_Manager::TAB_ADVANCED,
-			)
-		);
-		$element->add_control(
-			'sticky_logo_notice_one',
-			array(
-				'type'            => \Elementor\Controls_Manager::RAW_HTML,
-				'raw'             => '<div style="font-size:13px;">
-								⚠️ To use <b>Sticky Effects</b> feature, please turn ON <b>Enable Sticky</b> option from <i>Sticky - General</i> section.
-				</div>',
-				'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
-				'condition'       => array(
-					'sticel_sticky_enabled' => '',
-				),
-			)
-		);
-		$element->add_responsive_control(
-			'sticel_sticky_background',
-			array(
-				'label'              => __( 'Background Color', 'sticky-elementor' ),
-				'type'               => Controls_Manager::COLOR,
-				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
-				'frontend_available' => true,
-			)
-		);
-		$element->add_responsive_control(
-			'sticky_opacity',
-			array(
-				'label'      => __( 'Transparency', 'sticky-elementor' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
-				'size_units' => array( '' ),
-				'range'      => array(
-					'' => array(
-						'min'  => 0.1,
-						'max'  => 1,
-						'step' => 0.1,
-					),
-				),
-				'default'    => array(
-					'size' => '',
-				),
-				'selectors'  => array(
-					'{{WRAPPER}}.yes-is-sticky' => 'opacity: {{SIZE}};',
-				),
-			)
-		);
-		$element->add_responsive_control(
-			'sticky_blur',
-			array(
-				'label'       => __( 'Blur (px)', 'sticky-elementor' ),
-				'type'        => \Elementor\Controls_Manager::SLIDER,
-				'size_units'  => array( 'px' ),
-				'range'       => array(
-					'px' => array(
-						'min'  => 0,
-						'max'  => 50,
-						'step' => 1,
-					),
-				),
-				'default'     => array(
-					'size' => '',
-					'unit' => 'px',
-				),
-				'description' => __( 'Note: Blur effect works only when the sticky background color has some transparency (e.g., rgba or hex).', 'sticky-elementor' ),
-				'selectors'   => array(
-					'{{WRAPPER}}.yes-is-sticky' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});',
-				),
-			)
-		);
-		$element->add_control(
-			'sticky_hue_rotate',
-			array(
-				'label'       => __( 'Hue Rotate', 'sticky-elementor' ),
-				'type'        => \Elementor\Controls_Manager::SLIDER,
-				'size_units'  => array( 'deg' ),
-				'range'       => array(
-					'deg' => array(
-						'min'  => 0,
-						'max'  => 360,
-						'step' => 1,
-					),
-				),
-				'description' => __( 'Use blur effect to give your design an amazing glassy look.', 'sticky-elementor' ),
-				'selectors'   => array(
-					'{{WRAPPER}}.yes-is-sticky' => 'filter: hue-rotate({{SIZE}}deg);',
-				),
-			)
-		);
-		$element->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			array(
-				'name'        => 'sticky_shadow',
-				'label'       => __( 'Sticky Shadow / Glow', 'sticky-elementor' ),
-				'selector'    => '{{WRAPPER}}.yes-is-sticky',
-				'condition'   => array(
-					'sticel_sticky_enabled' => 'yes',
-				),
-				'description' => __( 'Add shadow or glow effects that appear once the element becomes sticky.', 'sticky-elementor' ),
 			)
 		);
 		$element->end_controls_section();
@@ -700,169 +603,6 @@ class SticEl_Widget_Loader {
 			)
 		);
 		$element->end_controls_section();
-		$element->start_controls_section(
-			'section_sticky_change_logo',
-			array(
-				'label' => __( 'After Sticky Change Logo', 'sticky-elementor' ),
-				'tab'   => Controls_Manager::TAB_ADVANCED,
-			)
-		);
-		$element->add_control(
-			'sticky_change_logo_notice',
-			array(
-				'type'            => \Elementor\Controls_Manager::RAW_HTML,
-				'raw'             => __(
-					'<strong>Note:</strong> Sticky Logo Change works only with the <em>Image widget</em> (Elementor Free). 
-					For Site Logo or other widgets, this option will coming soon.',
-					'sticky-elementor'
-				),
-				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
-			)
-		);
-		$element->add_control(
-			'sticky_logo_enable',
-			array(
-				'label'              => __( 'Logo Change', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::SWITCHER,
-				'default'            => 'no',
-				'frontend_available' => true,
-			)
-		);
-		$element->add_control(
-			'sticky_logo_image',
-			array(
-				'label'              => __( 'Sticky Logo', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::MEDIA,
-				'dynamic'            => array(
-					'active' => true,
-				),
-				'condition'          => array(
-					'sticky_logo_enable' => 'yes',
-				),
-				'frontend_available' => true,
-			)
-		);
-		$element->add_control(
-			'sticky_swap_image_width',
-			array(
-				'label'      => __( 'Width', 'sticky-elementor' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px', 'em', '%' ),
-				'range'      => array(
-					'px' => array(
-						'min' => 10,
-						'max' => 500,
-					),
-					'em' => array(
-						'min' => 1,
-						'max' => 10,
-					),
-				),
-				'default'    => array(
-					'size' => '',
-					'unit' => 'px',
-				),
-				'condition'  => array( 'sticky_logo_enable' => 'yes' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .sticky-change-logo-new' => 'width: {{SIZE}}{{UNIT}};',
-				),
-
-			)
-		);
-		$element->add_control(
-			'sticky_swap_image_height',
-			array(
-				'label'      => __( 'Height', 'sticky-elementor' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px', 'em', '%' ),
-				'range'      => array(
-					'px' => array(
-						'min' => 10,
-						'max' => 500,
-					),
-					'em' => array(
-						'min' => 1,
-						'max' => 10,
-					),
-				),
-				'default'    => array(
-					'size' => '',
-					'unit' => 'px',
-				),
-				'condition'  => array( 'sticky_logo_enable' => 'yes' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .sticky-change-logo-new' => 'height: {{SIZE}}{{UNIT}};',
-				),
-
-			)
-		);
-		$element->add_control(
-			'sticel_swap_image_border_radius',
-			array(
-				'label'              => __( 'Border Radius', 'sticky-elementor' ),
-				'type'               => Controls_Manager::DIMENSIONS,
-				'size_units'         => array( 'px', '%', 'em', 'rem' ),
-				'default'            => array(
-					'top'    => '',
-					'right'  => '',
-					'bottom' => '',
-					'left'   => '',
-					'unit'   => 'px',
-				),
-				'condition'          => array( 'sticky_logo_enable' => 'yes' ),
-				'selectors'          => array(
-					'{{WRAPPER}} .sticky-change-logo-new' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-				'frontend_available' => true,
-			)
-		);
-		$element->end_controls_section();
-		$element->start_controls_section(
-			'global_help',
-			array(
-				'label' => __( 'Help & Support 24/7', 'sticky-elementor' ),
-				'tab'   => Controls_Manager::TAB_ADVANCED,
-			)
-		);
-		$element->add_control(
-			'global_help_box',
-			array(
-				'label'           => __( 'Need Help?', 'sticky-elementor' ),
-				'type'            => Controls_Manager::RAW_HTML,
-				'raw'             => __(
-					'<div style="
-						padding:15px;
-						border:1px solid #ccd0d4;
-						background:#f7f7f7;
-						border-radius:6px;
-						line-height:1.5;
-					">
-						<h3 style="margin-top:0;">Need Help Creating Your Site?</h3>
-						<p>
-							If you need any help related to:<br>
-							• Custom Code<br>
-							• Plugin Bugs / Issues<br>
-							• Site Setup Assistance<br><br>
-							You can raise a support ticket using the link below.
-						</p>
-						<a href="https://wordpress.org/support/plugin/sticky-elementor/" target="_blank" style="
-							display:inline-block;
-							padding:8px 14px;
-							background:#2271b1;
-							color:#fff;
-							text-decoration:none;
-							border-radius:4px;
-							font-weight:600;
-						">
-							Open Support Page
-						</a>
-					</div>',
-					'sticky-elementor'
-				),
-				'content_classes' => 'elementor-descriptor',
-			)
-		);
-		$element->end_controls_section();
 	}
 
 
@@ -900,7 +640,7 @@ class SticEl_Widget_Loader {
 	 * @version 1.1.2
 	 */
 	public function enqueue_frontend_assets() {
-		wp_enqueue_script( 'sticel-sticky-elementor', STICEL_ASSETS_URL . 'js/sticky-elementor.js', array( 'jquery' ), STICEL_HEADER_VERSION, true );
+		wp_enqueue_script( 'sticel-sticky-elementor', STICEL_ASSETS_URL . 'js/sticky-elementor.js', array( 'jquery' ),STICEL_HEADER_VERSION, true );
 		wp_enqueue_style( 'sticel-sticky-elementor', STICEL_ASSETS_URL . 'css/sticky-elementor.css', array(), STICEL_HEADER_VERSION, 'all' );
 	}
 

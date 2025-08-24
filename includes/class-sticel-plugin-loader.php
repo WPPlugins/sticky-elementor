@@ -18,8 +18,6 @@ class StickyElementorPluginLoader {
 
 	/**
 	 * Initialize plugin functionality.
-	 *
-	 * @since 1.0.8
 	 */
 	public function init() {
 
@@ -41,8 +39,6 @@ class StickyElementorPluginLoader {
 
 	/**
 	 * Admin notice for missing Elementor
-	 *
-	 * @since 1.0.8
 	 */
 	public function missing_elementor_notice() {
 		$class   = 'notice notice-error';

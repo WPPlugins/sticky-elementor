@@ -40,34 +40,6 @@
 
             var logoImages = sticky_container.querySelectorAll('img');
 
-
-            var logo_change = sticky_settings?.sticky_logo_enable
-            var imageWidget = $scope.find('.elementor-widget-image img');
-
-            if ('yes' === logo_change && imageWidget.length > 0) {
-
-                const wrapper = document.createElement('div');
-                wrapper.classList.add('sticky-logo-wrapper');
-
-                imageWidget[0].parentNode.insertBefore(wrapper, imageWidget[0]);
-                wrapper.appendChild(imageWidget[0]);
-
-                imageWidget[0].classList.add('sticky-change-logo-old');
-
-                const clonedDiv = imageWidget[0].cloneNode(true);
-                clonedDiv.src = sticky_settings?.sticky_logo_image?.url;
-                clonedDiv.srcset = sticky_settings?.sticky_logo_image?.url;
-                clonedDiv.classList.add('sticky-change-logo-new');
-                const imgWidth = clonedDiv.getAttribute('width');
-                const imgHeight = clonedDiv.getAttribute('height');
-
-                if (imgWidth) clonedDiv.style.width = imgWidth + 'px';
-                if (imgHeight) clonedDiv.style.height = imgHeight + 'px';
-                
-                wrapper.appendChild(clonedDiv);
-            }
-
-
             /** Padding */
             var sticky_padding_top = sticky_settings.sticel_sticky_padding?.top ?? '',
                 sticky_padding_left = sticky_settings.sticel_sticky_padding?.left ?? '',
@@ -281,24 +253,6 @@
                         img.style.height = shrinkLogoHeight + 'px';
                     });
 
-                    if('yes' === logo_change && imageWidget.length > 0){
-
-                        var sticky_old_logo = sticky_container.querySelector('.sticky-change-logo-old');
-                        var sticky_new_logo = sticky_container.querySelector('.sticky-change-logo-new');
-                      
-                        sticky_old_logo.style.opacity = '0';
-                        sticky_old_logo.style.visibility = 'hidden';
-                        sticky_old_logo.style.position = 'absolute';
-                        sticky_new_logo.style.opacity = '1';
-                        sticky_new_logo.style.visibility = 'visible';
-
-                        var imgWidth = sticky_new_logo.getAttribute('width');
-                        var imgHeight = sticky_new_logo.getAttribute('height');
-
-                        if (imgWidth) sticky_new_logo.style.width = imgWidth + 'px';
-                        if (imgHeight) sticky_new_logo.style.height = imgHeight + 'px';
-                    }
-
 
 
                 } else {
@@ -340,19 +294,6 @@
                         img.style.height = originalHeight + 'px';
                     });
 
-                    if('yes' === logo_change && imageWidget.length > 0){
-
-                        var sticky_new_logo = sticky_container.querySelector('.sticky-change-logo-new');
-                        var sticky_old_logo = sticky_container.querySelector('.sticky-change-logo-old');
-                        
-                        sticky_new_logo.style.opacity = '0';
-                        sticky_new_logo.style.visibility = 'hidden';
-                        sticky_old_logo.style.opacity = '1';
-                        sticky_old_logo.style.visibility = 'visible';
-                        sticky_old_logo.style.position = 'absolute';
-
-                    }
-
                     sticky_container.classList.remove('yes-is-sticky');
                     document.body.classList.remove('yes-is-sticky');
 
@@ -361,7 +302,7 @@
 
             window.addEventListener('scroll', onScrollStickyHandler);
             onScrollStickyHandler();
-
+            
         }
 
         const backToTop = document.getElementById("sticky-back-to-top");
@@ -389,10 +330,6 @@
     $(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction(
             'frontend/element_ready/container',
-            WidgetStickyHandler
-        );
-        elementorFrontend.hooks.addAction(
-            'frontend/element_ready/section',
             WidgetStickyHandler
         );
     });
