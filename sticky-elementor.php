@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sticky Elementor – Sticky Header, Section, Logo & Back to Top Button
  * Description: Make any Elementor header, footer, logo, or section sticky with animations, shrink effects, scroll delay, and responsive controls — no Pro needed.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Author: Bhumi
  * Requires at least: 5.0
  * Requires PHP: 7.2
@@ -26,8 +26,8 @@ define( 'STICEL_MODULES_PATH', STICEL_PATH . 'includes/modules/' );
 define( 'STICEL_URL', plugins_url( '/', STICEL_FILE ) );
 define( 'STICEL_ASSETS_URL', STICEL_URL . 'assets/' );
 
-define( 'STICEL_HEADER_VERSION', '1.1.2' );
-define( 'STICEL_PREVIOUS_STABLE_VERSION', '1.1.2' );
+define( 'STICEL_HEADER_VERSION', '1.1.3' );
+define( 'STICEL_PREVIOUS_STABLE_VERSION', '1.1.3' );
 
 require_once STICEL_PATH . 'includes/class-sticel-plugin-loader.php';
 require_once STICEL_PATH . 'includes/deactivation-feedback.php';
