@@ -4,7 +4,7 @@ Tags: sticky, elementor, sticky header, sticky logo,elementor addon
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,8 +72,12 @@ Yes — a support notice control lets you add custom help info, like an Instagra
 
 == Changelog ==
 
-= 1.1.3 =
-=* Bug Fix
+
+= 1.1.4 =
+* New: Added Sticky Blur & Transparency (Glass Effect) option for modern design.
+* New: Added Sticky Shadow & Glow effect when element becomes sticky.
+* Improvement: Enhanced smoothness of sticky transitions.
+* Fix: Minor CSS adjustments for better compatibility with Elementor widgets.
 
 = 1.1.2 =
 * Added compatibility with Elementor widgets: Nav Menu (WordPress Menu), Button, Heading. Sticky effects and styles now work after elements become sticky.

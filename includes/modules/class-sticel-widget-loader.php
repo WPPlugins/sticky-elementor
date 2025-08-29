@@ -231,15 +231,6 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
-		$element->add_responsive_control(
-			'sticel_sticky_background',
-			array(
-				'label'              => __( 'Background Color', 'sticky-elementor' ),
-				'type'               => Controls_Manager::COLOR,
-				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
-				'frontend_available' => true,
-			)
-		);
 		$element->end_controls_section();
 
 		$element->start_controls_section(
@@ -406,6 +397,71 @@ class SticEl_Widget_Loader {
 
 		$element->end_popover();
 		$element->add_responsive_control(
+			'sticel_sticky_background',
+			array(
+				'label'              => __( 'Background Color', 'sticky-elementor' ),
+				'type'               => Controls_Manager::COLOR,
+				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
+				'frontend_available' => true,
+			)
+		);
+		$element->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			array(
+				'name'        => 'sticky_shadow',
+				'label'       => __( 'Sticky Shadow / Glow', 'sticky-elementor' ),
+				'selector'    => '{{WRAPPER}}.yes-is-sticky',
+				'condition'   => array(
+					'sticel_sticky_enabled' => 'yes',
+				),
+				'description' => __( 'Add shadow or glow effects that appear once the element becomes sticky.', 'sticky-elementor' ),
+			)
+		);
+		$element->add_responsive_control(
+			'sticky_blur',
+			array(
+				'label'       => __( 'Blur (px)', 'plugin-name' ),
+				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min'  => 0,
+						'max'  => 50,
+						'step' => 1,
+					),
+				),
+				'default'     => array(
+					'size' => '',
+					'unit' => 'px',
+				),
+				'description' => __( 'Note: Blur effect works only when the sticky background color has some transparency (e.g., rgba or hex).', 'sticky-elementor' ),
+				'selectors'   => array(
+					'{{WRAPPER}}.yes-is-sticky' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});',
+				),
+			)
+		);
+		$element->add_responsive_control(
+			'sticky_opacity',
+			array(
+				'label'      => __( 'Transparency', 'plugin-name' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( '' ),
+				'range'      => array(
+					'' => array(
+						'min'  => 0.1,
+						'max'  => 1,
+						'step' => 0.1,
+					),
+				),
+				'default'    => array(
+					'size' => '',
+				),
+				'selectors'  => array(
+					'{{WRAPPER}}.yes-is-sticky' => 'opacity: {{SIZE}};',
+				),
+			)
+		);
+		$element->add_responsive_control(
 			'sticel_transition_speed',
 			array(
 				'label'      => __( 'Transition Speed', 'sticky-elementor' ),
@@ -423,7 +479,7 @@ class SticEl_Widget_Loader {
 					'size' => 300,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}}.widgets-yes-is-sticky, {{WRAPPER}}.adv-sticky-elementor' => 'transition: all {{SIZE}}{{UNIT}} ease-in-out;',
+					'{{WRAPPER}}.yes-is-sticky, {{WRAPPER}}.adv-sticky-elementor' => 'transition: all {{SIZE}}{{UNIT}} ease-in-out;',
 				),
 			)
 		);
@@ -640,7 +696,7 @@ class SticEl_Widget_Loader {
 	 * @version 1.1.2
 	 */
 	public function enqueue_frontend_assets() {
-		wp_enqueue_script( 'sticel-sticky-elementor', STICEL_ASSETS_URL . 'js/sticky-elementor.js', array( 'jquery' ),STICEL_HEADER_VERSION, true );
+		wp_enqueue_script( 'sticel-sticky-elementor', STICEL_ASSETS_URL . 'js/sticky-elementor.js', array( 'jquery' ), STICEL_HEADER_VERSION, true );
 		wp_enqueue_style( 'sticel-sticky-elementor', STICEL_ASSETS_URL . 'css/sticky-elementor.css', array(), STICEL_HEADER_VERSION, 'all' );
 	}
 
