@@ -302,7 +302,7 @@
 
             window.addEventListener('scroll', onScrollStickyHandler);
             onScrollStickyHandler();
-            
+
         }
 
         const backToTop = document.getElementById("sticky-back-to-top");
@@ -330,6 +330,10 @@
     $(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction(
             'frontend/element_ready/container',
+            WidgetStickyHandler
+        );
+        elementorFrontend.hooks.addAction(
+            'frontend/element_ready/section',
             WidgetStickyHandler
         );
     });

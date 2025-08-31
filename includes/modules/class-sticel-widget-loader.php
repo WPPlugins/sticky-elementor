@@ -53,8 +53,10 @@ class SticEl_Widget_Loader {
 	 */
 	public function __construct() {
 		add_action( 'elementor/element/container/section_layout/after_section_end', array( $this, 'add_sticky_controls' ), 10, 2 );
+		add_action( 'elementor/element/section/section_layout/after_section_end', array( $this, 'add_sticky_controls' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
 		add_action( 'elementor/frontend/container/before_render', array( $this, 'sticky_render' ), 10, 1 );
+		add_action( 'elementor/frontend/section/before_render', array( $this, 'sticky_render' ), 10, 1 );
 		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'elementor_admin_assets' ), 10, 1 );
 	}
 
@@ -293,16 +295,15 @@ class SticEl_Widget_Loader {
 			)
 		);
 		$element->end_controls_section();
-
 		$element->start_controls_section(
-			'section_sticky_effects',
+			'section_sticky_animation',
 			array(
-				'label' => __( 'Sticky Effects', 'sticky-elementor' ),
+				'label' => __( 'Sticky Animation', 'sticky-elementor' ),
 				'tab'   => Controls_Manager::TAB_ADVANCED,
 			)
 		);
 		$element->add_control(
-			'sticky_logo_notice_one',
+			'sticky_animetion_notice_one',
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
 				'raw'             => '<div style="font-size:13px;">
@@ -397,71 +398,6 @@ class SticEl_Widget_Loader {
 
 		$element->end_popover();
 		$element->add_responsive_control(
-			'sticel_sticky_background',
-			array(
-				'label'              => __( 'Background Color', 'sticky-elementor' ),
-				'type'               => Controls_Manager::COLOR,
-				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
-				'frontend_available' => true,
-			)
-		);
-		$element->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			array(
-				'name'        => 'sticky_shadow',
-				'label'       => __( 'Sticky Shadow / Glow', 'sticky-elementor' ),
-				'selector'    => '{{WRAPPER}}.yes-is-sticky',
-				'condition'   => array(
-					'sticel_sticky_enabled' => 'yes',
-				),
-				'description' => __( 'Add shadow or glow effects that appear once the element becomes sticky.', 'sticky-elementor' ),
-			)
-		);
-		$element->add_responsive_control(
-			'sticky_blur',
-			array(
-				'label'       => __( 'Blur (px)', 'plugin-name' ),
-				'type'        => \Elementor\Controls_Manager::SLIDER,
-				'size_units'  => array( 'px' ),
-				'range'       => array(
-					'px' => array(
-						'min'  => 0,
-						'max'  => 50,
-						'step' => 1,
-					),
-				),
-				'default'     => array(
-					'size' => '',
-					'unit' => 'px',
-				),
-				'description' => __( 'Note: Blur effect works only when the sticky background color has some transparency (e.g., rgba or hex).', 'sticky-elementor' ),
-				'selectors'   => array(
-					'{{WRAPPER}}.yes-is-sticky' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});',
-				),
-			)
-		);
-		$element->add_responsive_control(
-			'sticky_opacity',
-			array(
-				'label'      => __( 'Transparency', 'plugin-name' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
-				'size_units' => array( '' ),
-				'range'      => array(
-					'' => array(
-						'min'  => 0.1,
-						'max'  => 1,
-						'step' => 0.1,
-					),
-				),
-				'default'    => array(
-					'size' => '',
-				),
-				'selectors'  => array(
-					'{{WRAPPER}}.yes-is-sticky' => 'opacity: {{SIZE}};',
-				),
-			)
-		);
-		$element->add_responsive_control(
 			'sticel_transition_speed',
 			array(
 				'label'      => __( 'Transition Speed', 'sticky-elementor' ),
@@ -481,6 +417,111 @@ class SticEl_Widget_Loader {
 				'selectors'  => array(
 					'{{WRAPPER}}.yes-is-sticky, {{WRAPPER}}.adv-sticky-elementor' => 'transition: all {{SIZE}}{{UNIT}} ease-in-out;',
 				),
+			)
+		);
+		$element->end_controls_section();
+		$element->start_controls_section(
+			'section_sticky_effects',
+			array(
+				'label' => __( 'Sticky Effects', 'sticky-elementor' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED,
+			)
+		);
+		$element->add_control(
+			'sticky_logo_notice_one',
+			array(
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:13px;">
+								⚠️ To use <b>Sticky Effects</b> feature, please turn ON <b>Enable Sticky</b> option from <i>Sticky - General</i> section.
+				</div>',
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
+				'condition'       => array(
+					'sticel_sticky_enabled' => '',
+				),
+			)
+		);
+		$element->add_responsive_control(
+			'sticel_sticky_background',
+			array(
+				'label'              => __( 'Background Color', 'sticky-elementor' ),
+				'type'               => Controls_Manager::COLOR,
+				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
+				'frontend_available' => true,
+			)
+		);
+		$element->add_responsive_control(
+			'sticky_opacity',
+			array(
+				'label'      => __( 'Transparency', 'sticky-elementor' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( '' ),
+				'range'      => array(
+					'' => array(
+						'min'  => 0.1,
+						'max'  => 1,
+						'step' => 0.1,
+					),
+				),
+				'default'    => array(
+					'size' => '',
+				),
+				'selectors'  => array(
+					'{{WRAPPER}}.yes-is-sticky' => 'opacity: {{SIZE}};',
+				),
+			)
+		);
+		$element->add_responsive_control(
+			'sticky_blur',
+			array(
+				'label'       => __( 'Blur (px)', 'sticky-elementor' ),
+				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min'  => 0,
+						'max'  => 50,
+						'step' => 1,
+					),
+				),
+				'default'     => array(
+					'size' => '',
+					'unit' => 'px',
+				),
+				'description' => __( 'Note: Blur effect works only when the sticky background color has some transparency (e.g., rgba or hex).', 'sticky-elementor' ),
+				'selectors'   => array(
+					'{{WRAPPER}}.yes-is-sticky' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});',
+				),
+			)
+		);
+		$element->add_control(
+			'sticky_hue_rotate',
+			array(
+				'label'       => __( 'Hue Rotate', 'sticky-elementor' ),
+				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'size_units'  => array( 'deg' ),
+				'range'       => array(
+					'deg' => array(
+						'min'  => 0,
+						'max'  => 360,
+						'step' => 1,
+					),
+				),
+				'description' => __( 'Use blur effect to give your design an amazing glassy look.', 'sticky-elementor' ),
+				'selectors'   => array(
+					'{{WRAPPER}}.yes-is-sticky' => 'filter: hue-rotate({{SIZE}}deg);',
+				),
+			)
+		);
+		$element->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			array(
+				'name'        => 'sticky_shadow',
+				'label'       => __( 'Sticky Shadow / Glow', 'sticky-elementor' ),
+				'selector'    => '{{WRAPPER}}.yes-is-sticky',
+				'condition'   => array(
+					'sticel_sticky_enabled' => 'yes',
+				),
+				'description' => __( 'Add shadow or glow effects that appear once the element becomes sticky.', 'sticky-elementor' ),
 			)
 		);
 		$element->end_controls_section();
