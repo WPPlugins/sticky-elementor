@@ -1,6 +1,9 @@
 <?php
-// Secure popup rendering in admin footer
-add_action(
+	/**
+	 * Admin deactive
+	 *
+	 * @since 1.1.6
+	 */add_action(
 	'admin_footer',
 	function () {
 		?>

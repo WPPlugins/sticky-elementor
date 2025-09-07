@@ -1,14 +1,14 @@
-=== Sticky Elementor – Sticky Header, Section, Logo & Back to Top Button ===
+=== Sticky Elementor – Sticky Header, Section, Logo Swap & Back to Top Button ===
 Contributors: bhumi239
-Tags: sticky, elementor, sticky header, sticky logo,elementor addon
+Tags: sticky, elementor, sticky header, sticky logo,change logo on scroll
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Make any Elementor container sticky — headers, sections, logos, with animations, scroll effects, and responsive controls. No Pro required.
+Make Elementor headers, sections, and logos sticky with logo swap, scroll effects, animations, and responsive controls. No Pro required.
 
 == Description ==
 
@@ -37,7 +37,7 @@ Whether you're building a sticky header, floating section, or a smart scroll-bas
 
 == Why Use This Plugin? ==
 
-Sticky Elementor helps you easily build advanced sticky effects — like sticky headers, logos, toolbars, or sections — without writing a single line of code. Whether you're building modern UI layouts or interactive call-to-actions, this plugin keeps your elements visible and animated on scroll — perfectly aligned with Elementor’s new Flexbox containers.
+Sticky Elementor helps you easily build advanced sticky effects — like sticky headers, swap logos , logos, toolbars, or sections — without writing a single line of code. Whether you're building modern UI layouts or interactive call-to-actions, this plugin keeps your elements visible and animated on scroll — perfectly aligned with Elementor’s new Flexbox containers.
 
 == Installation ==
 
@@ -58,6 +58,9 @@ Absolutely. No Elementor Pro required.
 = Can I make the logo shrink or change color on scroll? =
 Yes — logo shrink and color filter options are included.
 
+= Can I swap my logo on scroll? =
+Yes — Sticky Elementor now lets you smoothly swap logos on scroll for better branding (e.g., light logo → dark logo).
+
 = Will this affect my site’s performance? =
 Not at all. It uses minimal and optimized JavaScript and CSS.
 
@@ -72,6 +75,11 @@ Yes — a support notice control lets you add custom help info, such as a direct
 4. Back to Top button styles and animations.
 
 == Changelog ==
+
+= 1.1.6 =
+* New: Added **Sticky Logo Swap** feature – change logo image smoothly when sticky activates.
+* Improved: Enhanced transition effects for logo changes.
+* Fix: Small CSS refinements for better compatibility with Elementor widgets.
 
 = 1.1.5 =
 * New: Added compatibility for sticky sections — now you can use sticky with Elementor sections along with headers and logos.
@@ -160,8 +168,8 @@ Yes — a support notice control lets you add custom help info, such as a direct
 
 == Upgrade Notice ==
 
-= 1.1.5 =
-Sticky Sections support, new Hue Rotate effect, Sticky Shadow/Glow upgrade, and compatibility with Essential Addons widgets.
+= 1.1.6 =
+New Sticky Logo Swap feature — smoothly switch logos on scroll with animations. Update recommended for better branding control.
 
 == Credits ==
 

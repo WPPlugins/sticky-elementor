@@ -700,6 +700,49 @@ class SticEl_Widget_Loader {
 			)
 		);
 		$element->end_controls_section();
+		$element->start_controls_section(
+			'section_sticky_change_logo',
+			array(
+				'label' => __( 'After Sticky Change Logo', 'sticky-elementor' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED,
+			)
+		);
+		$element->add_control(
+			'sticky_change_logo_notice',
+			array(
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => __(
+					'<strong>Note:</strong> Sticky Logo Change works only with the <em>Image widget</em> (Elementor Free). 
+					For Site Logo or other widgets, this option will coming soon.',
+					'sticky-elementor'
+				),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+			)
+		);
+		$element->add_control(
+			'sticky_logo_enable',
+			array(
+				'label'              => __( 'Logo Change', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::SWITCHER,
+				'default'            => 'no',
+				'frontend_available' => true,
+			)
+		);
+		$element->add_control(
+			'sticky_logo_image',
+			array(
+				'label'              => __( 'Sticky Logo', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::MEDIA,
+				'dynamic'            => array(
+					'active' => true,
+				),
+				'condition'          => array(
+					'sticky_logo_enable' => 'yes',
+				),
+				'frontend_available' => true,
+			)
+		);
+		$element->end_controls_section();
 	}
 
 

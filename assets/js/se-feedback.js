@@ -50,4 +50,33 @@
     window.cancelSEFeedback = function () {
         document.getElementById('se-feedback-popup').style.display = 'none';
     };
+
+    jQuery(document).ready(function ($) {
+        $('#sticel-onboarding-finish').on('click', function (e) {
+            e.preventDefault();
+
+            $.post(ajaxurl, {
+                action: 'sticel_onboarding_done',
+                nonce: se_feedback_vars.nonce,
+            }, function (response) {
+                if (response.success) {
+                    const safeId = response.data.site_url.replace(/[^a-zA-Z0-9-_]/g, "_");
+
+                    db.collection("onboarding_done")
+                        .doc(safeId)
+                        .set({
+                            site_url: response.data.site_url,
+                            time: new Date().toISOString()
+                        }, { merge: true })
+                        .then(() => {
+                            window.location.href = 'admin.php?page=elementor';
+                        })
+                        .catch((error) => {
+                            console.error("Onboarding error: ", error);
+                            window.location.href = 'admin.php?page=elementor';
+                        });
+                }
+            });
+        });
+    });
 })();

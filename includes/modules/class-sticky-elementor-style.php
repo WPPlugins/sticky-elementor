@@ -47,12 +47,12 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'button', // Controller Id
-					'sticky-button-prefix', // Prefix Class
-					__( 'Sticky Button', 'sticky-elementor' ), // Lable Name
-					'.elementor-button', // Main class
-					'', // Perent Class
-					'', // Child Class
+					'button', // Controller Id.
+					'sticky-button-prefix', // Prefix Class.
+					__( 'Sticky Button', 'sticky-elementor' ), // Lable Name.
+					'.elementor-button', // Main class.
+					'', // Perent Class.
+					'', // Child Class.
 				);
 			},
 			10,
@@ -63,12 +63,12 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'heading', // Controller Id
-					'sticky-heading-prefix', // Prefix Class
-					__( 'Sticky Heading', 'sticky-elementor' ), // Lable Name
-					'.elementor-heading-title', // Main Class
-					'', // Perent Class
-					'', // Child Class
+					'heading', // Controller Id.
+					'sticky-heading-prefix', // Prefix Class.
+					__( 'Sticky Heading', 'sticky-elementor' ), // Lable Name.
+					'.elementor-heading-title', // Main Class.
+					'', // Perent Class.
+					'', // Child Class.
 				);
 			},
 			10,
@@ -79,12 +79,12 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'icon', // Controller Id
-					'sticky-icon-prefix', // Prefix Class
-					__( 'Sticky Icon', 'sticky-elementor' ), // Lable name
-					'.elementor-icon', // Main class
-					'', // Perent Class
-					'', // Child Class
+					'icon', // Controller Id.
+					'sticky-icon-prefix', // Prefix Class.
+					__( 'Sticky Icon', 'sticky-elementor' ), // Lable name.
+					'.elementor-icon', // Main class.
+					'', // Perent Class.
+					'', // Child Class.
 				);
 			},
 			10,
@@ -95,12 +95,12 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'navmenu', // Controller Id
-					'sticky-nav-menu-prefix', // Prefix Class
-					__( 'Sticky Nav Menu', 'sticky-elementor' ), // Lable Name
-					'.elementor-nav-menu', // Main class
-					'li a', // Parent text
-					'', // Child Class
+					'navmenu', // Controller Id.
+					'sticky-nav-menu-prefix', // Prefix Class.
+					__( 'Sticky Nav Menu', 'sticky-elementor' ), // Lable Name.
+					'.elementor-nav-menu', // Main class.
+					'li a', // Parent text.
+					'', // Child Class.
 				);
 			},
 			10,
@@ -111,12 +111,12 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'eael_simple_menu', // Controller Id
-					'sticky-eael-simple-menu-prefix', // Prefix Class
-					__( 'Sticky Simple Menu', 'sticky-elementor' ), // Lable Name
-					'', // Main Class
-					'ul li a', // Perent Class
-					'ul li ul li a' // Child Class
+					'eael_simple_menu', // Controller Id.
+					'sticky-eael-simple-menu-prefix', // Prefix Class.
+					__( 'Sticky Simple Menu', 'sticky-elementor' ), // Lable Name.
+					'', // Main Class.
+					'ul li a', // Perent Class.
+					'ul li ul li a' // Child Class.
 				);
 			},
 			10,
@@ -127,12 +127,12 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'creative-button', // Controller Id
-					'sticky-creative-button-prefix', // Prefix Class
-					__( 'Sticky Button', 'sticky-elementor' ), // Lable Name
-					'.eael-creative-button', // Main class
-					'.cretive-button-text', // Perent class
-					'' // Child Class
+					'creative-button', // Controller Id.
+					'sticky-creative-button-prefix', // Prefix Class.
+					__( 'Sticky Button', 'sticky-elementor' ), // Lable Name.
+					'.eael-creative-button', // Main class.
+					'.cretive-button-text', // Perent class.
+					'' // Child Class.
 				);
 			},
 			10,

@@ -40,6 +40,28 @@
 
             var logoImages = sticky_container.querySelectorAll('img');
 
+
+            var logo_change = sticky_settings?.sticky_logo_enable
+            var imageWidget = $scope.find('.elementor-widget-image img');
+
+            if ('yes' === logo_change && imageWidget.length > 0) {
+
+                const wrapper = document.createElement('div');
+                wrapper.classList.add('sticky-logo-wrapper');
+
+                imageWidget[0].parentNode.insertBefore(wrapper, imageWidget[0]);
+                wrapper.appendChild(imageWidget[0]);
+
+                imageWidget[0].classList.add('sticky-change-logo-old');
+
+                const clonedDiv = imageWidget[0].cloneNode(true);
+                clonedDiv.src = sticky_settings?.sticky_logo_image?.url;
+                clonedDiv.srcset = sticky_settings?.sticky_logo_image?.url;
+                clonedDiv.classList.add('sticky-change-logo-new');
+                wrapper.appendChild(clonedDiv);
+            }
+
+
             /** Padding */
             var sticky_padding_top = sticky_settings.sticel_sticky_padding?.top ?? '',
                 sticky_padding_left = sticky_settings.sticel_sticky_padding?.left ?? '',
@@ -253,6 +275,17 @@
                         img.style.height = shrinkLogoHeight + 'px';
                     });
 
+                    if('yes' === logo_change && imageWidget.length > 0){
+
+                        var sticky_old_logo = sticky_container.querySelector('.sticky-change-logo-old');
+                        var sticky_new_logo = sticky_container.querySelector('.sticky-change-logo-new');
+                      
+                        sticky_old_logo.style.opacity = '0';
+                        sticky_old_logo.style.visibility = 'hidden';
+                        sticky_new_logo.style.opacity = '1';
+                        sticky_new_logo.style.visibility = 'visible';
+                    }
+
 
 
                 } else {
@@ -293,6 +326,19 @@
 
                         img.style.height = originalHeight + 'px';
                     });
+
+                    if('yes' === logo_change && imageWidget.length > 0){
+
+                        var sticky_new_logo = sticky_container.querySelector('.sticky-change-logo-new');
+                        var sticky_old_logo = sticky_container.querySelector('.sticky-change-logo-old');
+                        
+                        sticky_new_logo.style.opacity = '0';
+                        sticky_new_logo.style.visibility = 'hidden';
+                        sticky_old_logo.style.opacity = '1';
+                        sticky_old_logo.style.visibility = 'visible';
+                        sticky_old_logo.style.position = 'absolute';
+
+                    }
 
                     sticky_container.classList.remove('yes-is-sticky');
                     document.body.classList.remove('yes-is-sticky');
