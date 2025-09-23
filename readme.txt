@@ -4,7 +4,7 @@ Tags: sticky, elementor, sticky header, sticky logo,change logo on scroll
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,9 @@ Yes — a support notice control lets you add custom help info, such as a direct
 4. Back to Top button styles and animations.
 
 == Changelog ==
+= 1.1.7 =
+* Fix: Small CSS refinements for better compatibility with Elementor widgets.
+* Fix: Minor style adjustments for smoother transitions.
 
 = 1.1.6 =
 * New: Added **Sticky Logo Swap** feature – change logo image smoothly when sticky activates.
