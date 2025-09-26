@@ -1,10 +1,10 @@
-=== Sticky Elementor – Sticky Header, Section, Logo Swap & Back to Top Button ===
+=== Sticky Elementor – Sticky Header, Menu Color After Sticky, Logo Swap & Back to Top Button ===
 Contributors: bhumi239
 Tags: sticky, elementor, sticky header, sticky logo,change logo on scroll
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,18 @@ Yes! It's fully compatible and optimized for the Flexbox system.
 = Can I use this with free Elementor? =
 Absolutely. No Elementor Pro required.
 
+= Can I change menu text color after sticky without custom CSS? =
+Yes — Sticky Elementor includes direct controls to change your navigation menu text color after it becomes sticky. No custom CSS is needed.
+
+= Can I change button background or text color on sticky? =
+Absolutely. You can style your header buttons with different colors, backgrounds, and hover effects after sticky without writing code.
+
+= Can I change the header background color on scroll? =
+Yes — you can set a different background color for your header once it becomes sticky, making it stand out as users scroll.
+
+= Does it support Elementor Nav Menu widget styling after sticky? =
+Yes — Sticky Elementor allows you to customize Elementor's Nav Menu widget (text, hover, and active colors) specifically for the sticky state.
+
 = Can I make the logo shrink or change color on scroll? =
 Yes — logo shrink and color filter options are included.
 
@@ -75,6 +87,10 @@ Yes — a support notice control lets you add custom help info, such as a direct
 4. Back to Top button styles and animations.
 
 == Changelog ==
+
+= 1.1.8 =
+* Improvement: Enhanced smoothness of sticky transitions.
+
 = 1.1.7 =
 * Fix: Small CSS refinements for better compatibility with Elementor widgets.
 * Fix: Minor style adjustments for smoother transitions.
