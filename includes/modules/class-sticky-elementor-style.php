@@ -47,12 +47,12 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'button', // Controller Id.
-					'sticky-button-prefix', // Prefix Class.
-					__( 'Sticky Button', 'sticky-elementor' ), // Lable Name.
-					'.elementor-button', // Main class.
-					'', // Perent Class.
-					'', // Child Class.
+					'button',
+					'sticky-button-prefix',
+					__( 'Sticky Button', 'sticky-elementor' ),
+					'.elementor-button',
+					'',
+					'',
 				);
 			},
 			10,
@@ -63,12 +63,12 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'heading', // Controller Id.
-					'sticky-heading-prefix', // Prefix Class.
-					__( 'Sticky Heading', 'sticky-elementor' ), // Lable Name.
-					'.elementor-heading-title', // Main Class.
-					'', // Perent Class.
-					'', // Child Class.
+					'heading',
+					'sticky-heading-prefix',
+					__( 'Sticky Heading', 'sticky-elementor' ),
+					'.elementor-heading-title', 
+					'',
+					'',
 				);
 			},
 			10,
@@ -79,28 +79,29 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'icon', // Controller Id.
-					'sticky-icon-prefix', // Prefix Class.
-					__( 'Sticky Icon', 'sticky-elementor' ), // Lable name.
-					'.elementor-icon', // Main class.
-					'', // Perent Class.
-					'', // Child Class.
+					'icon',
+					'sticky-icon-prefix',
+					__( 'Sticky Icon', 'sticky-elementor' ),
+					'.elementor-icon',
+					'', 
+					'', 
 				);
 			},
 			10,
 			2
 		);
+
 		add_action(
 			'elementor/element/nav-menu/section_style_main-menu/after_section_end',
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'navmenu', // Controller Id.
-					'sticky-nav-menu-prefix', // Prefix Class.
-					__( 'Sticky Nav Menu', 'sticky-elementor' ), // Lable Name.
-					'.elementor-nav-menu', // Main class.
-					'li a', // Parent text.
-					'', // Child Class.
+					'navmenu',
+					'sticky-nav-menu-prefix',
+					__( 'Sticky Nav Menu', 'sticky-elementor' ),
+					'.elementor-nav-menu',
+					'li a',
+					'',
 				);
 			},
 			10,
@@ -111,12 +112,12 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'eael_simple_menu', // Controller Id.
-					'sticky-eael-simple-menu-prefix', // Prefix Class.
-					__( 'Sticky Simple Menu', 'sticky-elementor' ), // Lable Name.
-					'', // Main Class.
-					'ul li a', // Perent Class.
-					'ul li ul li a' // Child Class.
+					'eael_simple_menu',
+					'sticky-eael-simple-menu-prefix',
+					__( 'Sticky Simple Menu', 'sticky-elementor' ),
+					'',
+					'ul li a',
+					'ul li ul li a'
 				);
 			},
 			10,
@@ -127,12 +128,144 @@ class Sticky_Elementor_Style {
 			function ( $element, $args ) {
 				$this->register_sticky_controls(
 					$element,
-					'creative-button', // Controller Id.
-					'sticky-creative-button-prefix', // Prefix Class.
-					__( 'Sticky Button', 'sticky-elementor' ), // Lable Name.
-					'.eael-creative-button', // Main class.
-					'.cretive-button-text', // Perent class.
-					'' // Child Class.
+					'creative-button',
+					'sticky-creative-button-prefix',
+					__( 'Sticky Button', 'sticky-elementor' ),
+					'.eael-creative-button',
+					'.cretive-button-text',
+					''
+				);
+			},
+			10,
+			2
+		);
+
+		add_action(
+			'elementor/element/wpr-nav-menu/section_style_toggle_button/after_section_end',
+			function ( $element, $args ) {
+				$this->register_sticky_controls(
+					$element,
+					'wpr_navmenu',
+					'sticky-wpr-nav-menu',
+					__( 'Sticky Nav Menu', 'sticky-elementor' ),
+					'',
+					'.wpr-nav-menu-container li a',
+					'.wpr-nav-menu-container li ul li a'
+				);
+			},
+			10,
+			2
+		);
+		add_action(
+			'elementor/element/wpr-mega-menu/section_style_mobile_menu/after_section_end',
+			function ( $element, $args ) {
+				$this->register_sticky_controls(
+					$element,
+					'wpr_mega_navmenu',
+					'sticky-wpr-nav-menu',
+					__( 'Sticky Nav Menu', 'sticky-elementor' ),
+					'',
+					'.wpr-nav-menu-container li a',
+					'.wpr-nav-menu-container li ul li a'
+				);
+			},
+			10,
+			2
+		);
+		add_action(
+			'elementor/element/wpr-button/section_style_button/after_section_end',
+			function ( $element, $args ) {
+				$this->register_sticky_controls(
+					$element,
+					'wpr_button',
+					'sticky-wpr-button',
+					__( 'Sticky Button', 'sticky-elementor' ),
+					'.wpr-button',
+					'.wpr-button-text',
+					'' 
+				);
+			},
+			10,
+			2
+		);
+
+		add_action(
+			'elementor/element/premium-nav-menu/ham_close_style_section/after_section_end',
+			function ( $element, $args ) {
+				$this->register_sticky_controls(
+					$element,
+					'pre_nav_menu',
+					'sticky-pre-nav-menu',
+					__( 'Sticky Nav Menu', 'sticky-elementor' ),
+					'.premium-nav-menu',
+					'.premium-nav-menu li a',
+					'.premium-nav-menu li ul li a'
+				);
+			},
+			10,
+			2
+		);
+		add_action(
+			'elementor/element/premium-addon-button/premium_button_style_section/after_section_end',
+			function ( $element, $args ) {
+				$this->register_sticky_controls(
+					$element,
+					'pre_button',
+					'sticky-pre-button',
+					__( 'Sticky Button', 'sticky-elementor' ),
+					'.premium-button',
+					'.premium-button-text-icon-wrapper span',
+					''
+				);
+			},
+			10,
+			2
+		);
+
+		add_action(
+			'elementor/element/navigation-menu/style_toggle/after_section_end',
+			function ( $element, $args ) {
+				$this->register_sticky_controls(
+					$element,
+					'uae_nav_menu',
+					'sticky-uae-nav-menu',
+					__( 'Sticky Nav Menu', 'sticky-elementor' ),
+					'',
+					'.hfe-nav-menu ul li a',
+					'.hfe-nav-menu ul li ul li a'
+				);
+			},
+			10,
+			2
+		);
+
+		add_action(
+			'elementor/element/ekit-nav-menu/elementskit_mobile_menu_logo_style_tab/after_section_end',
+			function ( $element, $args ) {
+				$this->register_sticky_controls(
+					$element,
+					'ekit_nav_menu',
+					'sticky-ekit-nav-menu',
+					__( 'Sticky Nav Menu', 'sticky-elementor' ),
+					'',
+					'.elementskit-menu-container ul li a',
+					'.elementskit-menu-container ul li ul li a'
+				);
+			},
+			10,
+			2
+		);
+		add_action(
+			'elementor/element/elementskit-button/ekit_btn_iconw_style/after_section_end',
+			function ( $element, $args ) {
+				$this->register_sticky_controls(
+					$element,
+					'ekit_button',
+					'sticky-ekit-button',
+					__( 'Sticky Button', 'sticky-elementor' ),
+					'.elementskit-btn',
+					'', 
+					''
 				);
 			},
 			10,
@@ -160,7 +293,7 @@ class Sticky_Elementor_Style {
 			'sticky_' . $prefix_id . '_notice',
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
-				'raw'             => '<strong style="color:#d63638;">Note:</strong> These sticky styles will only work if you enable <em>Sticky</em> in the container\'s And Sections <strong>Advanced → Sticky General</strong> options.',
+				'raw'             => '<strong style="color:#d63638;">Note:</strong> These sticky styles will only work if you enable <em>Sticky</em> in <strong>Advanced → Sticky General</strong> options.',
 				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 			)
 		);
@@ -188,14 +321,14 @@ class Sticky_Elementor_Style {
 			$element->add_control(
 				'sticky_' . $prefix_id . '_underline_color',
 				array(
-					'label'     => __( 'Under Line Color', 'sticky-elementor' ),
+					'label'     => __( 'Underline Color', 'sticky-elementor' ),
 					'type'      => \Elementor\Controls_Manager::COLOR,
 					'selectors' => array(
 						".yes-is-sticky .elementor-element-{{ID}}.{$prefix_class}style {$parent_text}::after" => 'background-color: {{VALUE}} !important;',
 					),
 				)
 			);
-		} elseif ( 'eael_simple_menu' === $prefix_id ) {
+		} elseif ( 'eael_simple_menu' === $prefix_id || 'wpr_navmenu' === $prefix_id || 'wpr_mega_navmenu' === $prefix_id || 'pre_nav_menu' === $prefix_id || 'ekit_nav_menu' === $prefix_id || 'uae_nav_menu' === $prefix_id) {
 			$element->add_control(
 				'sticky_' . $prefix_id . '_text_color',
 				array(
@@ -223,7 +356,7 @@ class Sticky_Elementor_Style {
 					'label'     => __( 'Text Color', 'sticky-elementor' ),
 					'type'      => \Elementor\Controls_Manager::COLOR,
 					'selectors' => array(
-						".yes-is-sticky .elementor-element-{{ID}}.{$prefix_class}style {$selector}" => 'color: {{VALUE}} !important;',
+						".yes-is-sticky .elementor-element-{{ID}}.{$prefix_class}style {$selector} {$parent_text}" => 'color: {{VALUE}} !important;',
 					),
 				)
 			);
@@ -345,7 +478,6 @@ class Sticky_Elementor_Style {
 			array(
 				'label'     => __( 'Padding', 'sticky-elementor' ),
 				'type'      => \Elementor\Controls_Manager::DIMENSIONS,
-				'separator' => 'before',
 				'selectors' => array(
 					".yes-is-sticky .elementor-element-{{ID}}.{$prefix_class}style {$selector}" =>
 						'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
