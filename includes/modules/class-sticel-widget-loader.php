@@ -742,6 +742,80 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
+		$element->add_control(
+			'sticky_swap_image_width',
+			array(
+				'label'      => __( 'Width', 'sticky-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 10,
+						'max' => 500,
+					),
+					'em' => array(
+						'min' => 1,
+						'max' => 10,
+					),
+				),
+				'default'    => array(
+					'size' => '',
+					'unit' => 'px',
+				),
+				'condition'   => array( 'sticky_logo_enable' => 'yes'),
+				'selectors'   => array(
+					'{{WRAPPER}} .sticky-change-logo-new' => 'width: {{SIZE}}{{UNIT}};',
+				),
+
+			)
+		);
+		$element->add_control(
+			'sticky_swap_image_height',
+			array(
+				'label'      => __( 'Height', 'sticky-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 10,
+						'max' => 500,
+					),
+					'em' => array(
+						'min' => 1,
+						'max' => 10,
+					),
+				),
+				'default'    => array(
+					'size' => '',
+					'unit' => 'px',
+				),
+				'condition'   => array( 'sticky_logo_enable' => 'yes'),
+				'selectors'   => array(
+					'{{WRAPPER}} .sticky-change-logo-new' => 'height: {{SIZE}}{{UNIT}};',
+				),
+
+			)
+		);
+		$element->add_control(
+			'sticel_swap_image_border_radius',
+			array(
+				'label'              => __( 'Border Radius', 'sticky-elementor' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'size_units'         => array( 'px', '%', 'em', 'rem' ),
+				'default'            => array(
+					'top'    => '',
+					'right'  => '',
+					'bottom' => '',
+					'left'   => '',
+					'unit'   => 'px',
+				),
+				'condition'          => array( 'sticky_logo_enable' => 'yes'),
+				'selectors'   => array(
+					'{{WRAPPER}} .sticky-change-logo-new' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+				'frontend_available' => true,
+			)
+		);
 		$element->end_controls_section();
 	}
 

@@ -58,6 +58,12 @@
                 clonedDiv.src = sticky_settings?.sticky_logo_image?.url;
                 clonedDiv.srcset = sticky_settings?.sticky_logo_image?.url;
                 clonedDiv.classList.add('sticky-change-logo-new');
+                const imgWidth = clonedDiv.getAttribute('width');
+                const imgHeight = clonedDiv.getAttribute('height');
+
+                if (imgWidth) clonedDiv.style.width = imgWidth + 'px';
+                if (imgHeight) clonedDiv.style.height = imgHeight + 'px';
+                
                 wrapper.appendChild(clonedDiv);
             }
 
@@ -282,8 +288,15 @@
                       
                         sticky_old_logo.style.opacity = '0';
                         sticky_old_logo.style.visibility = 'hidden';
+                        sticky_old_logo.style.position = 'absolute';
                         sticky_new_logo.style.opacity = '1';
                         sticky_new_logo.style.visibility = 'visible';
+
+                        var imgWidth = sticky_new_logo.getAttribute('width');
+                        var imgHeight = sticky_new_logo.getAttribute('height');
+
+                        if (imgWidth) sticky_new_logo.style.width = imgWidth + 'px';
+                        if (imgHeight) sticky_new_logo.style.height = imgHeight + 'px';
                     }
 
 
