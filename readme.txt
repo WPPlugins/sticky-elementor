@@ -4,7 +4,7 @@ Tags: sticky, elementor, sticky header, sticky logo,change logo on scroll
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.1.11
+Stable tag: 1.1.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,9 @@ Yes — a support notice control lets you add custom help info, such as a direct
 4. Sticky Button Animations: Work with Essential Addons & Simple Menu Widgets.
 
 == Changelog ==
+
+= 1.1.12 =
+* Improvement: Enhanced smoothness of sticky transitions.
 
 = 1.1.11 =
 * Improved: Added dynamic width and height support for the sticky logo to ensure consistent sizing with the original logo.

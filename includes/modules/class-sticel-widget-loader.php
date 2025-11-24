@@ -817,6 +817,52 @@ class SticEl_Widget_Loader {
 			)
 		);
 		$element->end_controls_section();
+		$element->start_controls_section(
+			'global_help',
+			array(
+				'label' => __( 'Help & Support 24/7', 'sticky-elementor' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED,
+			)
+		);
+		$element->add_control(
+			'global_help_box',
+			array(
+				'label' => __( 'Need Help?', 'sticky-elementor' ),
+				'type'  => Controls_Manager::RAW_HTML,
+				'raw'   => __(
+					'<div style="
+						padding:15px;
+						border:1px solid #ccd0d4;
+						background:#f7f7f7;
+						border-radius:6px;
+						line-height:1.5;
+					">
+						<h3 style="margin-top:0;">Need Help Creating Your Site?</h3>
+						<p>
+							If you need any help related to:<br>
+							• Custom Code<br>
+							• Plugin Bugs / Issues<br>
+							• Site Setup Assistance<br><br>
+							You can raise a support ticket using the link below.
+						</p>
+						<a href="https://wordpress.org/support/plugin/sticky-elementor/" target="_blank" style="
+							display:inline-block;
+							padding:8px 14px;
+							background:#2271b1;
+							color:#fff;
+							text-decoration:none;
+							border-radius:4px;
+							font-weight:600;
+						">
+							Open Support Page
+						</a>
+					</div>',
+					'sticky-elementor'
+				),
+				'content_classes' => 'elementor-descriptor',
+			)
+		);
+		$element->end_controls_section();
 	}
 
 
