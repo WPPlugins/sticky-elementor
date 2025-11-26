@@ -762,8 +762,8 @@ class SticEl_Widget_Loader {
 					'size' => '',
 					'unit' => 'px',
 				),
-				'condition'   => array( 'sticky_logo_enable' => 'yes'),
-				'selectors'   => array(
+				'condition'  => array( 'sticky_logo_enable' => 'yes' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .sticky-change-logo-new' => 'width: {{SIZE}}{{UNIT}};',
 				),
 
@@ -789,8 +789,8 @@ class SticEl_Widget_Loader {
 					'size' => '',
 					'unit' => 'px',
 				),
-				'condition'   => array( 'sticky_logo_enable' => 'yes'),
-				'selectors'   => array(
+				'condition'  => array( 'sticky_logo_enable' => 'yes' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .sticky-change-logo-new' => 'height: {{SIZE}}{{UNIT}};',
 				),
 
@@ -809,8 +809,8 @@ class SticEl_Widget_Loader {
 					'left'   => '',
 					'unit'   => 'px',
 				),
-				'condition'          => array( 'sticky_logo_enable' => 'yes'),
-				'selectors'   => array(
+				'condition'          => array( 'sticky_logo_enable' => 'yes' ),
+				'selectors'          => array(
 					'{{WRAPPER}} .sticky-change-logo-new' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'frontend_available' => true,
@@ -827,9 +827,9 @@ class SticEl_Widget_Loader {
 		$element->add_control(
 			'global_help_box',
 			array(
-				'label' => __( 'Need Help?', 'sticky-elementor' ),
-				'type'  => Controls_Manager::RAW_HTML,
-				'raw'   => __(
+				'label'           => __( 'Need Help?', 'sticky-elementor' ),
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => __(
 					'<div style="
 						padding:15px;
 						border:1px solid #ccd0d4;
