@@ -17,11 +17,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Sticky Widgets Loader.
+ *
+ * @since 1.0.1
  */
 class SticEl_Widget_Loader {
 
 	/**
 	 * Singleton instance.
+	 *
+	 * @since 1.0.1
 	 *
 	 * @var SticEl_Widget_Loader|null
 	 */
@@ -29,6 +33,8 @@ class SticEl_Widget_Loader {
 
 	/**
 	 * Get singleton instance.
+	 *
+	 * @since 1.0.1
 	 *
 	 * @return SticEl_Widget_Loader
 	 */
@@ -41,29 +47,36 @@ class SticEl_Widget_Loader {
 
 	/**
 	 * Constructor - hook into Elementor and enqueue assets.
+	 *
+	 * @since 1.0.1
+	 * @version 1.1.2
 	 */
 	public function __construct() {
 		add_action( 'elementor/element/container/section_layout/after_section_end', array( $this, 'add_sticky_controls' ), 10, 2 );
+		add_action( 'elementor/element/section/section_layout/after_section_end', array( $this, 'add_sticky_controls' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
-		// add_action( 'elementor/frontend/widget/before_render', array( $this, 'sticky_render' ), 10, 1 );
 		add_action( 'elementor/frontend/container/before_render', array( $this, 'sticky_render' ), 10, 1 );
+		add_action( 'elementor/frontend/section/before_render', array( $this, 'sticky_render' ), 10, 1 );
+		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'elementor_admin_assets' ), 10, 1 );
 	}
 
 	/**
 	 * Add custom sticky controls to Elementor containers.
 	 *
+	 * @since 1.0.1
+	 * @version 1.1.2
 	 * @param \Elementor\Element_Base $element The element instance.
 	 * @param array                   $args is required by the hook signature but not used currently.
 	 */
 	public function add_sticky_controls( $element, $args ) {
+
 		$element->start_controls_section(
-			'sticel_sticky_section',
+			'section_sticky_general',
 			array(
-				'label' => __( 'Sticky Settings', 'sticky-elementor' ),
+				'label' => __( 'Sticky General Settings', 'sticky-elementor' ),
 				'tab'   => Controls_Manager::TAB_ADVANCED,
 			)
 		);
-
 		$element->add_control(
 			'sticel_sticky_enabled',
 			array(
@@ -72,7 +85,56 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
-
+		$element->add_responsive_control(
+			'hide_on_scroll_down',
+			array(
+				'label'              => __( 'Hide on Scroll Down', 'sticky-elementor' ),
+				'type'               => Controls_Manager::SWITCHER,
+				'label_on'           => __( 'Yes', 'sticky-elementor' ),
+				'label_off'          => __( 'No', 'sticky-elementor' ),
+				'return_value'       => 'yes',
+				'default'            => '',
+				'frontend_available' => true,
+				'condition'          => array(
+					'sticel_sticky_enabled' => 'yes',
+				),
+			)
+		);
+		$element->add_responsive_control(
+			'sticel_sticky_delay',
+			array(
+				'label'              => __( 'Sticky Delay (px)', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::NUMBER,
+				'min'                => 0,
+				'max'                => 1000,
+				'step'               => 1,
+				'default'            => 0,
+				'frontend_available' => true,
+				'description'        => __( 'Sticky will activate after this scroll value (in px)', 'sticky-elementor' ),
+				'condition'          => array(
+					'sticel_sticky_enabled' => 'yes',
+					'hide_on_scroll_down!'  => 'yes',
+				),
+			)
+		);
+		$element->add_responsive_control(
+			'sticel_sticky_zindex',
+			array(
+				'label'              => __( 'Z-Index', 'sticky-elementor' ),
+				'type'               => Controls_Manager::NUMBER,
+				'min'                => 0,
+				'max'                => 9999,
+				'step'               => 1,
+				'default'            => 999,
+				'condition'          => array(
+					'sticel_sticky_enabled' => 'yes',
+				),
+				'frontend_available' => true,
+				'selectors'          => array(
+					'{{WRAPPER}}.widgets-yes-is-sticky' => 'z-index: {{VALUE}};!important',
+				),
+			)
+		);
 		$element->add_responsive_control(
 			'sticel_sticky_top',
 			array(
@@ -80,7 +142,7 @@ class SticEl_Widget_Loader {
 				'type'               => \Elementor\Controls_Manager::SLIDER,
 				'size_units'         => array( 'px', '%', 'em', 'rem', 'vh' ),
 				'default'            => array(
-					'size' => 0,
+					'size' => '',
 					'unit' => 'px',
 				),
 				'range'              => array(
@@ -109,7 +171,6 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
-
 		$element->add_responsive_control(
 			'sticel_sticky_width',
 			array(
@@ -156,33 +217,41 @@ class SticEl_Widget_Loader {
 			)
 		);
 		$element->add_responsive_control(
-			'hide_on_scroll_down',
+			'sticel_sticky_border_reduis',
 			array(
-				'label'              => __( 'Hide on Scroll Down', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'           => __( 'Yes', 'sticky-elementor' ),
-				'label_off'          => __( 'No', 'sticky-elementor' ),
-				'return_value'       => 'yes',
-				'default'            => '',
-				'frontend_available' => true,
-				'condition'          => array(
-					'sticel_sticky_enabled' => 'yes',
+				'label'              => __( 'Border Reduis', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units'         => array( 'px', '%', 'em', 'rem' ),
+				'default'            => array(
+					'top'    => '',
+					'right'  => '',
+					'bottom' => '',
+					'left'   => '',
+					'unit'   => 'px',
 				),
+				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
+				'frontend_available' => true,
 			)
 		);
-		$element->add_responsive_control(
-			'sticel_sticky_delay',
+		$element->end_controls_section();
+
+		$element->start_controls_section(
+			'section_sticky_logo',
 			array(
-				'label'              => __( 'Sticky Delay (px)', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::NUMBER,
-				'min'                => 0,
-				'max'                => 1000,
-				'step'               => 1,
-				'default'            => 0,
-				'frontend_available' => true,
-				'description'        => __( 'Sticky will activate after this scroll value (in px)', 'sticky-elementor' ),
-				'condition'          => array(
-					'sticel_sticky_enabled' => 'yes',
+				'label' => __( 'Sticky Shrink Logo', 'sticky-elementor' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED,
+			)
+		);
+		$element->add_control(
+			'sticky_logo_notice',
+			array(
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:13px;">
+								⚠️ To use <b>Shrink Logo</b> feature, please turn ON <b>Enable Sticky</b> option from <i>Sticky - General</i> section.
+				</div>',
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
+				'condition'       => array(
+					'sticel_sticky_enabled' => '',
 				),
 			)
 		);
@@ -195,7 +264,6 @@ class SticEl_Widget_Loader {
 				'label_off'    => __( 'No', 'sticky-elementor' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
-				'separator'    => 'before',
 				'condition'    => array(
 					'sticel_sticky_enabled' => 'yes',
 				),
@@ -226,6 +294,54 @@ class SticEl_Widget_Loader {
 				),
 			)
 		);
+		$element->end_controls_section();
+		$element->start_controls_section(
+			'section_sticky_animation',
+			array(
+				'label' => __( 'Sticky Animation', 'sticky-elementor' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED,
+			)
+		);
+		$element->add_control(
+			'sticky_animetion_notice_one',
+			array(
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:13px;">
+								⚠️ To use <b>Sticky Effects</b> feature, please turn ON <b>Enable Sticky</b> option from <i>Sticky - General</i> section.
+				</div>',
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
+				'condition'       => array(
+					'sticel_sticky_enabled' => '',
+				),
+			)
+		);
+		$element->add_control(
+			'sticel_sticky_animation',
+			array(
+				'label'              => __( 'Sticky Animation', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::SELECT,
+				'default'            => 'none',
+				'options'            => array(
+					'none'          => __( 'None', 'sticky-elementor' ),
+					'fade-in'       => __( 'Fade In', 'sticky-elementor' ),
+					'slide-up'      => __( 'Slide Up', 'sticky-elementor' ),
+					'slide-down'    => __( 'Slide Down', 'sticky-elementor' ),
+					'zoom-in'       => __( 'Zoom In', 'sticky-elementor' ),
+					'flip-in'       => __( 'Flip In', 'sticky-elementor' ),
+					'rotate-in'     => __( 'Rotate In', 'sticky-elementor' ),
+					'bounce-in'     => __( 'Bounce In', 'sticky-elementor' ),
+					'slide-left'    => __( 'Slide Left', 'sticky-elementor' ),
+					'slide-right'   => __( 'Slide Right', 'sticky-elementor' ),
+					'fade-in-up'    => __( 'Fade In Up', 'sticky-elementor' ),
+					'fade-in-down'  => __( 'Fade In Down', 'sticky-elementor' ),
+					'fade-in-left'  => __( 'Fade In Left', 'sticky-elementor' ),
+					'fade-in-right' => __( 'Fade In Right', 'sticky-elementor' ),
+					'zoom-out'      => __( 'Zoom Out', 'sticky-elementor' ),
+				),
+				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
+				'frontend_available' => true,
+			)
+		);
 		$element->add_control(
 			'sticel_transform_rotate',
 			array(
@@ -236,7 +352,7 @@ class SticEl_Widget_Loader {
 				'return_value'       => 'yes',
 				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
 				// 'render_type'        => 'ui',
-				'default'            => 'yes',
+				'default'            => 'no',
 				'frontend_available' => true,
 			)
 		);
@@ -255,17 +371,12 @@ class SticEl_Widget_Loader {
 							'max' => 360,
 						),
 					),
-					'default'            => array(
-						'size' => 0,
-						'unit' => 'deg',
-					),
 					'condition'          => array(
 						'sticel_transform_rotate' => 'yes',
 					),
 					'frontend_available' => true,
 				)
 			);
-
 			$element->add_responsive_control(
 				'sticel_rotate_y',
 				array(
@@ -278,10 +389,6 @@ class SticEl_Widget_Loader {
 							'max' => 360,
 						),
 					),
-					'default'            => array(
-						'size' => 0,
-						'unit' => 'deg',
-					),
 					'condition'          => array(
 						'sticel_transform_rotate' => 'yes',
 					),
@@ -290,7 +397,49 @@ class SticEl_Widget_Loader {
 			);
 
 		$element->end_popover();
-
+		$element->add_responsive_control(
+			'sticel_transition_speed',
+			array(
+				'label'      => __( 'Transition Speed', 'sticky-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'ms' ),
+				'range'      => array(
+					'ms' => array(
+						'min'  => 100,
+						'max'  => 5000,
+						'step' => 100,
+					),
+				),
+				'default'    => array(
+					'unit' => 'ms',
+					'size' => 300,
+				),
+				'selectors'  => array(
+					'{{WRAPPER}}.yes-is-sticky, {{WRAPPER}}.adv-sticky-elementor' => 'transition: all {{SIZE}}{{UNIT}} ease-in-out;',
+				),
+			)
+		);
+		$element->end_controls_section();
+		$element->start_controls_section(
+			'section_sticky_effects',
+			array(
+				'label' => __( 'Sticky Effects', 'sticky-elementor' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED,
+			)
+		);
+		$element->add_control(
+			'sticky_logo_notice_one',
+			array(
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => '<div style="font-size:13px;">
+								⚠️ To use <b>Sticky Effects</b> feature, please turn ON <b>Enable Sticky</b> option from <i>Sticky - General</i> section.
+				</div>',
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
+				'condition'       => array(
+					'sticel_sticky_enabled' => '',
+				),
+			)
+		);
 		$element->add_responsive_control(
 			'sticel_sticky_background',
 			array(
@@ -300,100 +449,90 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
-		$element->add_control(
-			'sticel_sticky_animation',
+		$element->add_responsive_control(
+			'sticky_opacity',
 			array(
-				'label'              => __( 'Sticky Animation', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::SELECT,
-				'default'            => 'none',
-				'options'            => array(
-					'none'       => __( 'None', 'sticky-elementor' ),
-					'fade-in'    => __( 'Fade In', 'sticky-elementor' ),
-					'slide-up'   => __( 'Slide Up', 'sticky-elementor' ),
-					'slide-down' => __( 'Slide Down', 'sticky-elementor' ),
-					'zoom-in'    => __( 'Zoom In', 'sticky-elementor' ),
-					'flip-in'    => __( 'Flip In', 'sticky-elementor' ),
+				'label'      => __( 'Transparency', 'sticky-elementor' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( '' ),
+				'range'      => array(
+					'' => array(
+						'min'  => 0.1,
+						'max'  => 1,
+						'step' => 0.1,
+					),
 				),
-				'condition'          => array( 'sticel_sticky_enabled' => 'yes' ),
-				'frontend_available' => true,
+				'default'    => array(
+					'size' => '',
+				),
+				'selectors'  => array(
+					'{{WRAPPER}}.yes-is-sticky' => 'opacity: {{SIZE}};',
+				),
+			)
+		);
+		$element->add_responsive_control(
+			'sticky_blur',
+			array(
+				'label'       => __( 'Blur (px)', 'sticky-elementor' ),
+				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min'  => 0,
+						'max'  => 50,
+						'step' => 1,
+					),
+				),
+				'default'     => array(
+					'size' => '',
+					'unit' => 'px',
+				),
+				'description' => __( 'Note: Blur effect works only when the sticky background color has some transparency (e.g., rgba or hex).', 'sticky-elementor' ),
+				'selectors'   => array(
+					'{{WRAPPER}}.yes-is-sticky' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});',
+				),
 			)
 		);
 		$element->add_control(
-			'sticel_ebtn_color',
+			'sticky_hue_rotate',
 			array(
-				'label'              => __( 'Elementor Button Color', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::POPOVER_TOGGLE,
-				'label_off'          => __( 'None', 'sticky-elementor' ),
-				'label_on'           => __( 'Custom', 'sticky-elementor' ),
-				'return_value'       => 'yes',
-				'default'            => 'yes',
-				'frontend_available' => true,
-				'separator'          => 'before',
+				'label'       => __( 'Hue Rotate', 'sticky-elementor' ),
+				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'size_units'  => array( 'deg' ),
+				'range'       => array(
+					'deg' => array(
+						'min'  => 0,
+						'max'  => 360,
+						'step' => 1,
+					),
+				),
+				'description' => __( 'Use blur effect to give your design an amazing glassy look.', 'sticky-elementor' ),
+				'selectors'   => array(
+					'{{WRAPPER}}.yes-is-sticky' => 'filter: hue-rotate({{SIZE}}deg);',
+				),
 			)
 		);
+		$element->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			array(
+				'name'        => 'sticky_shadow',
+				'label'       => __( 'Sticky Shadow / Glow', 'sticky-elementor' ),
+				'selector'    => '{{WRAPPER}}.yes-is-sticky',
+				'condition'   => array(
+					'sticel_sticky_enabled' => 'yes',
+				),
+				'description' => __( 'Add shadow or glow effects that appear once the element becomes sticky.', 'sticky-elementor' ),
+			)
+		);
+		$element->end_controls_section();
 
-		$element->start_popover();
-
-		$element->add_control(
-			'sticel_ebtn_background_color',
+		$element->start_controls_section(
+			'section_sticky_backto_top_button',
 			array(
-				'label'              => __( 'Background Color', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::COLOR,
-				'condition'          => array( 'sticel_ebtn_color' => 'yes' ),
-				'selectors'          => array(
-					'{{WRAPPER}}.widgets-yes-is-sticky .elementor-button' => 'background-color: {{VALUE}};',
-				),
-				'frontend_available' => true,
+				'label' => __( 'Sticky Back to To', 'sticky-elementor' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED,
 			)
 		);
-
-		$element->add_control(
-			'sticel_ebtn_text_color',
-			array(
-				'label'              => __( 'Text Color', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::COLOR,
-				'condition'          => array( 'sticel_ebtn_color' => 'yes' ),
-				'selectors'          => array(
-					'{{WRAPPER}}.widgets-yes-is-sticky .elementor-button' => 'color: {{VALUE}};',
-				),
-				'frontend_available' => true,
-			)
-		);
-
-		$element->add_control(
-			'sticel_ebtn_border_color',
-			array(
-				'label'              => __( 'Border Color', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::COLOR,
-				'condition'          => array( 'sticel_ebtn_color' => 'yes' ),
-				'selectors'          => array(
-					'{{WRAPPER}}.widgets-yes-is-sticky .elementor-button' => 'border-color: {{VALUE}};',
-				),
-				'frontend_available' => true,
-			)
-		);
-
-		$element->add_control(
-			'sticel_ebtn_border_radius',
-			array(
-				'label'              => __( 'Border Radius', 'sticky-elementor' ),
-				'type'               => \Elementor\Controls_Manager::DIMENSIONS,
-				'size_units'         => array( 'px', '%', 'em', 'rem' ),
-				'default'            => array(
-					'top'    => '',
-					'right'  => '',
-					'bottom' => '',
-					'left'   => '',
-					'unit'   => 'px',
-				),
-				'selectors'          => array(
-					'{{WRAPPER}}.widgets-yes-is-sticky .elementor-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-				'condition'          => array( 'sticel_ebtn_color' => 'yes' ),
-				'frontend_available' => true,
-			)
-		);
-		$element->end_popover();
 		$element->add_control(
 			'sticky_back_to_top',
 			array(
@@ -560,25 +699,167 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
-		$element->add_control(
-			'sticky_back_to_top_hover_text',
+		$element->end_controls_section();
+		$element->start_controls_section(
+			'section_sticky_change_logo',
 			array(
-				'label'     => __( 'Hover Text', 'sticky-elementor' ),
-				'type'      => \Elementor\Controls_Manager::TEXT,
-				'default'   => __( 'Back to Top', 'sticky-elementor' ),
-				'condition' => array( 'sticky_back_to_top' => 'yes' ),
+				'label' => __( 'After Sticky Change Logo', 'sticky-elementor' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED,
 			)
 		);
 		$element->add_control(
-			'sticel_instagram_support_notice',
+			'sticky_change_logo_notice',
 			array(
-				'type' => \Elementor\Controls_Manager::RAW_HTML,
-				'raw'  => '<div class="sticel-support-notice">
-						<strong>Need Help or Facing Issues?</strong><br>
-						We’re here for you! If something’s not working as expected or you need quick support,<br>
-						send us a message on <a href="https://instagram.com/sticky_elementor" target="_blank">@sticky_support</a>.<br>
-						We usually reply within a few minutes! 💬
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => __(
+					'<strong>Note:</strong> Sticky Logo Change works only with the <em>Image widget</em> (Elementor Free). 
+					For Site Logo or other widgets, this option will coming soon.',
+					'sticky-elementor'
+				),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+			)
+		);
+		$element->add_control(
+			'sticky_logo_enable',
+			array(
+				'label'              => __( 'Logo Change', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::SWITCHER,
+				'default'            => 'no',
+				'frontend_available' => true,
+			)
+		);
+		$element->add_control(
+			'sticky_logo_image',
+			array(
+				'label'              => __( 'Sticky Logo', 'sticky-elementor' ),
+				'type'               => \Elementor\Controls_Manager::MEDIA,
+				'dynamic'            => array(
+					'active' => true,
+				),
+				'condition'          => array(
+					'sticky_logo_enable' => 'yes',
+				),
+				'frontend_available' => true,
+			)
+		);
+		$element->add_control(
+			'sticky_swap_image_width',
+			array(
+				'label'      => __( 'Width', 'sticky-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 10,
+						'max' => 500,
+					),
+					'em' => array(
+						'min' => 1,
+						'max' => 10,
+					),
+				),
+				'default'    => array(
+					'size' => '',
+					'unit' => 'px',
+				),
+				'condition'  => array( 'sticky_logo_enable' => 'yes' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .sticky-change-logo-new' => 'width: {{SIZE}}{{UNIT}};',
+				),
+
+			)
+		);
+		$element->add_control(
+			'sticky_swap_image_height',
+			array(
+				'label'      => __( 'Height', 'sticky-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 10,
+						'max' => 500,
+					),
+					'em' => array(
+						'min' => 1,
+						'max' => 10,
+					),
+				),
+				'default'    => array(
+					'size' => '',
+					'unit' => 'px',
+				),
+				'condition'  => array( 'sticky_logo_enable' => 'yes' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .sticky-change-logo-new' => 'height: {{SIZE}}{{UNIT}};',
+				),
+
+			)
+		);
+		$element->add_control(
+			'sticel_swap_image_border_radius',
+			array(
+				'label'              => __( 'Border Radius', 'sticky-elementor' ),
+				'type'               => Controls_Manager::DIMENSIONS,
+				'size_units'         => array( 'px', '%', 'em', 'rem' ),
+				'default'            => array(
+					'top'    => '',
+					'right'  => '',
+					'bottom' => '',
+					'left'   => '',
+					'unit'   => 'px',
+				),
+				'condition'          => array( 'sticky_logo_enable' => 'yes' ),
+				'selectors'          => array(
+					'{{WRAPPER}} .sticky-change-logo-new' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+				'frontend_available' => true,
+			)
+		);
+		$element->end_controls_section();
+		$element->start_controls_section(
+			'global_help',
+			array(
+				'label' => __( 'Help & Support 24/7', 'sticky-elementor' ),
+				'tab'   => Controls_Manager::TAB_ADVANCED,
+			)
+		);
+		$element->add_control(
+			'global_help_box',
+			array(
+				'label'           => __( 'Need Help?', 'sticky-elementor' ),
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => __(
+					'<div style="
+						padding:15px;
+						border:1px solid #ccd0d4;
+						background:#f7f7f7;
+						border-radius:6px;
+						line-height:1.5;
+					">
+						<h3 style="margin-top:0;">Need Help Creating Your Site?</h3>
+						<p>
+							If you need any help related to:<br>
+							• Custom Code<br>
+							• Plugin Bugs / Issues<br>
+							• Site Setup Assistance<br><br>
+							You can raise a support ticket using the link below.
+						</p>
+						<a href="https://wordpress.org/support/plugin/sticky-elementor/" target="_blank" style="
+							display:inline-block;
+							padding:8px 14px;
+							background:#2271b1;
+							color:#fff;
+							text-decoration:none;
+							border-radius:4px;
+							font-weight:600;
+						">
+							Open Support Page
+						</a>
 					</div>',
+					'sticky-elementor'
+				),
+				'content_classes' => 'elementor-descriptor',
 			)
 		);
 		$element->end_controls_section();
@@ -598,14 +879,14 @@ class SticEl_Widget_Loader {
 			if ( ! empty( $settings['sticky_back_to_top_icon']['value'] ) ) {
 				ob_start();
 				\Elementor\Icons_Manager::render_icon( $settings['sticky_back_to_top_icon'], array( 'aria-hidden' => 'true' ) );
-				$icons = ob_get_clean(); // cleaner version
+				$icons = ob_get_clean();
 			}
 
 			echo '<div id="sticky-back-to-top" class="sticky-back-to-top"';
 			if ( ! empty( $settings['sticky_back_to_top_hover_text'] ) ) {
 				echo ' title="' . esc_attr( $settings['sticky_back_to_top_hover_text'] ) . '"';
 			}
-			echo '>'; // Close opening div
+			echo '>';
 
 			echo '<span class="sticky-back-inner">' . $icons . '</span>';
 			echo '</div>';
@@ -613,37 +894,24 @@ class SticEl_Widget_Loader {
 	}
 
 	/**
-	 * Enqueue frontend JavaScript.
+	 * Enqueue frontend JavaScript and css.
+	 *
+	 * @since 1.0.9
+	 * @version 1.1.2
 	 */
 	public function enqueue_frontend_assets() {
-		wp_enqueue_script(
-			'sticel-sticky-elementor',
-			STICEL_ASSETS_URL . 'js/sticky-elementor.js',
-			array( 'jquery' ),
-			'1.0',
-			true
-		);
-		wp_enqueue_style(
-			'sticel-sticky-elementor',
-			STICEL_ASSETS_URL . 'css/sticky-elementor.css',
-			array(), // No dependencies
-			'1.0',
-			'all'
-		);
+		wp_enqueue_script( 'sticel-sticky-elementor', STICEL_ASSETS_URL . 'js/sticky-elementor.js', array( 'jquery' ), STICEL_HEADER_VERSION, true );
+		wp_enqueue_style( 'sticel-sticky-elementor', STICEL_ASSETS_URL . 'css/sticky-elementor.css', array(), STICEL_HEADER_VERSION, 'all' );
 	}
+
+	/**
+	 * Enqueue frontend JavaScript and css.
+	 *
+	 * @since 1.0.9
+	 * @version 1.1.2
+	 */
+	public function elementor_admin_assets() {
+		wp_enqueue_style( 'sticel-elementor-admin', STICEL_ASSETS_URL . 'css/sticel-elementor-admin.css', array(), STICEL_HEADER_VERSION );  }
 }
 
-// Initialize the widget loader.
 SticEl_Widget_Loader::get_instance();
-
-add_action(
-	'elementor/editor/after_enqueue_styles',
-	function () {
-		wp_enqueue_style(
-			'sticel-elementor-admin',
-			STICEL_ASSETS_URL . 'css/sticel-elementor-admin.css',
-			array(),
-			'1.0'
-		);
-	}
-);

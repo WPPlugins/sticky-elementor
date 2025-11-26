@@ -1,40 +1,57 @@
-=== Sticky Header, Footer, Section, Logo & Back to Top Button for Elementor ===
+=== Sticky Elementor – Sticky Header, Menu Color After Sticky, Logo Swap & Back to Top Button ===
 Contributors: bhumi239
-Tags: sticky, elementor, sticky header, sticky logo, sticky section
+Tags: sticky, elementor, sticky header, sticky logo,change logo on scroll
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.0.12
+Stable tag: 1.1.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Make any Elementor header, logo, or section sticky with animations, scroll effects, and responsive control. No Pro required.
+Make Elementor headers, sections, and logos sticky with logo swap, scroll effects, animations, and responsive controls. No Pro required.
+
 == Description ==
 
 **Sticky Elementor** is a lightweight and powerful plugin that lets you make any Elementor container sticky — including headers, sections, navigation bars, call-to-action blocks, and even logos.
 
 Built for full compatibility with Elementor's **Flexbox container system**, it offers advanced scroll effects, sticky triggers, entrance animations, and responsive visibility.
 
-### 🚀 Key Features
+## 🚀 Key Features
 
-- Add a customizable **Back to Top** button with scroll animation
-- Make **any container sticky** (top, middle, bottom positions)
-- Sticky **headers**, **logos**, **toolbars**, or **promo bars**
-- Customize **top offset**, **padding**, **background**, **width**
-- Add **entrance animations**: fade, slide, zoom, etc.
-- Add **rotation effects** (X, Y) on scroll
-- Use **sticky trigger** points for scroll-based activation
-- Full **responsive control** (desktop, tablet, mobile)
-- Works seamlessly with **Elementor Flexbox containers**
-- Optimized with minimal JS & CSS for top performance
-- Built-in support for **shrinking logos** and **logo color change on scroll**
-- Add your **Instagram support contact** for instant help
+* Works seamlessly with Elementor Flexbox containers and common widgets: Nav Menu, Button, Heading — with full control to change their styles even after they become sticky.
+* Compatible with **Essential Addons for Elementor** (e.g., Button, Simple Menu widgets) – sticky effects work perfectly with them.
+* Fully works with **Templately templates**, so you can directly use sticky effects inside pre-built designs.
+* **Back to Top button** with smooth scroll animation (fully customizable).
+* Any container sticky – headers, sections, logos, toolbars, or promo bars.
+* Control sticky position: top, middle, or bottom.
+* Customize appearance: top offset, padding, background, width, and border radius.
+* **Entrance animations** for sticky elements: fade, slide, zoom, rotate, bounce, and more.
+* **Transition Speed** controller to adjust animation speed.
+* **Z-Index control** to manage stacking of sticky elements.
+* **Rotation effects (X & Y)** on scroll for dynamic animations.
+* **Responsive controls** for desktop, tablet, and mobile.
+* **Shrink logos** and **change logo color** on scroll.
+* Works seamlessly with popular Elementor addons (Royal Addons, Premium Addons, ElementsKit, Ultimate Addons for Elementor, plus more) ensuring smooth compatibility.
+* Lightweight and optimized with minimal **JS & CSS** for top performance.
 
-Whether you're building a sticky header, floating section, or a smart scroll-based container — this plugin makes it fast and easy, **without needing Elementor Pro**.
+Whether you're building a sticky header, floating section, or a smart scroll-based container — this plugin makes it fast and easy, and it works fully with free Elementor (Pro is not required).
 
-== Why Use This Plugin? ==
+### ✅ Compatibility with Popular Elementor Addons
+Sticky Elementor is fully tested and compatible with popular Elementor addons and their key widgets:
 
-Sticky Elementor helps you easily build advanced sticky effects — like sticky headers, logos, toolbars, or sections — without writing a single line of code. Whether you're building modern UI layouts or interactive call-to-actions, this plugin keeps your elements visible and animated on scroll — perfectly aligned with Elementor’s new Flexbox containers.
+- **Elementor Addons** – Fully supports Heading,Button and Icon styling after sticky.  
+- **Essential Addons for Elementor** – Works with Button, Simple Menu widgets.  
+- **Royal Addons for Elementor** – Compatible with Nav Menu, Mega Menu, and Button widgets.  
+- **Premium Addons for Elementor** – Sticky effects work smoothly with Nav Menu and Button widgets.  
+- **ElementsKit Elementor Addons** – Fully supports Nav Menu and Button styling after sticky.  
+- **Ultimate Addons for Elementor** – Compatible with Nav Menu widgets and sticky styling.
+
+
+### 👨‍💻 Why Choose Sticky Elementor?
+- 100% free and easy to use.
+- Lightweight and optimized for performance.
+- Designed with SEO-friendly practices.
+- Regular updates with new features.
 
 == Installation ==
 
@@ -52,23 +69,106 @@ Yes! It's fully compatible and optimized for the Flexbox system.
 = Can I use this with free Elementor? =
 Absolutely. No Elementor Pro required.
 
+= Can I change menu text color after sticky without custom CSS? =
+Yes — Sticky Elementor includes direct controls to change your navigation menu text color after it becomes sticky. No custom CSS is needed.
+
+= Can I change button background or text color on sticky? =
+Absolutely. You can style your header buttons with different colors, backgrounds, and hover effects after sticky without writing code.
+
+= Can I change the header background color on scroll? =
+Yes — you can set a different background color for your header once it becomes sticky, making it stand out as users scroll.
+
+= Does it support Elementor Nav Menu widget styling after sticky? =
+Yes — Sticky Elementor allows you to customize Elementor's Nav Menu widget (text, hover, and active colors) specifically for the sticky state.
+
 = Can I make the logo shrink or change color on scroll? =
 Yes — logo shrink and color filter options are included.
+
+= Can I swap my logo on scroll? =
+Yes — Sticky Elementor now lets you smoothly swap logos on scroll for better branding (e.g., light logo → dark logo).
 
 = Will this affect my site’s performance? =
 Not at all. It uses minimal and optimized JavaScript and CSS.
 
+= Does this plugin work with popular Elementor addons? =  
+Yes ✅ Sticky Elementor is fully compatible with multiple popular Elementor addons. We have tested and confirmed compatibility with:  
+
+- **Royal Addons** – Nav Menu, Mega Menu, Button  
+- **Premium Addons** – Nav Menu, Button  
+- **ElementsKit Addons** – Nav Menu, Button  
+- **Ultimate Addons** – Nav Menu  
+- **Essential Addons** – Button, Simple Menu  
+
+It also works perfectly with Elementor’s core widgets such as **Nav Menu, Button, Heading, Icon, Image, and Container**.
+
 = Can I show support contact or a help message? =
-Yes — a support notice control lets you add custom help info, like an Instagram DM link.
+Yes — a support notice control lets you add custom help info, such as a direct link to the WordPress.org support forum, so users can raise a ticket and receive answers quickly.
 
 == Screenshots ==
 
-1. Sticky settings inside Elementor container.
-2. Sticky container active after scrolling.
-3. Logo shrink and color change in action.
-4. Responsive sticky controls for desktop/tablet/mobile.
+1. Sticky Header Customization: Change Logo, Menu Color, and Background on Scroll.
+2. Elementor Menu Styling: Sticky Effects with ElementsKit Nav Menu Widget.
+3. Mega Menu Sticky Support: Seamless Compatibility with Royal Addons Navigation.
+4. Sticky Button Animations: Work with Essential Addons & Simple Menu Widgets.
 
 == Changelog ==
+
+= 1.1.13 =
+* Improvement: Bug Fix.
+
+= 1.1.12 =
+* Improvement: Enhanced smoothness of sticky transitions.
+
+= 1.1.11 =
+* Improved: Added dynamic width and height support for the sticky logo to ensure consistent sizing with the original logo.
+* Fixed: Sticky logo not displaying correct dimensions when loaded dynamically.
+* Improved: Added inline styling support to retain original logo proportions.
+* Fixed: Border width and height alignment issue in sticky logo wrapper.
+* Enhanced: Smooth visibility handling for sticky logo transitions (opacity & visibility now properly initialized).
+
+= 1.1.10 =
+* New: Compatibility added with popular Elementor addons:
+  - Royal Addons: Nav Menu, Mega Menu, Button
+  - Premium Addons: Nav Menu, Button
+  - ElementsKit Addons: Nav Menu, Button
+  - Ultimate Addons: Nav Menu
+* Improvement: Better stability for menu color and button styling after sticky.
+* Fix: Minor CSS and JS improvements for smoother transitions.
+
+= 1.1.8 =
+* Improvement: Enhanced smoothness of sticky transitions.
+
+= 1.1.7 =
+* Fix: Small CSS refinements for better compatibility with Elementor widgets.
+* Fix: Minor style adjustments for smoother transitions.
+
+= 1.1.6 =
+* New: Added **Sticky Logo Swap** feature – change logo image smoothly when sticky activates.
+* Improved: Enhanced transition effects for logo changes.
+* Fix: Small CSS refinements for better compatibility with Elementor widgets.
+
+= 1.1.5 =
+* New: Added compatibility for sticky sections — now you can use sticky with Elementor sections along with headers and logos.
+* New: Added **Hue Rotate** sticky effect for creative scroll-based color animations.
+* New: Added **Sticky Shadow & Glow** effect for sticky elements to improve design flexibility.
+* New: Compatibility with **Essential Addons widgets** (Button, Simple Menu, etc.).
+* Improvement: Better stability for sticky effects across Elementor widgets.
+* Fix: Minor style adjustments for smoother transitions.
+
+= 1.1.4 =
+* New: Added Sticky Blur & Transparency (Glass Effect) option for modern design.
+* New: Added Sticky Shadow & Glow effect when element becomes sticky.
+* Improvement: Enhanced smoothness of sticky transitions.
+* Fix: Minor CSS adjustments for better compatibility with Elementor widgets.
+
+= 1.1.2 =
+* Added compatibility with Elementor widgets: Nav Menu (WordPress Menu), Button, Heading. Sticky effects and styles now work after elements become sticky.
+* Added 9+ new sticky animations: Rotate In, Bounce In, Slide Left, Slide Right, Fade In Up, Fade In Down, Fade In Left, Fade In Right, Zoom Out.
+* New Transition Speed controller for sticky animations.
+* New Z-Index control for better stacking of sticky elements.
+* Added Border Radius controller for sticky elements.
+* Improved UI for easier configuration and better user experience.
+* Minor performance enhancements and bug fixes for smoother sticky behavior.
 
 = 1.0.12 =
 * Fixed smooth animation issue for shrink logo
@@ -134,8 +234,8 @@ Yes — a support notice control lets you add custom help info, like an Instagra
 
 == Upgrade Notice ==
 
-= 1.0.9 =
-Improves structure and prepares for upcoming sticky logo and color features.
+= 1.1.10 =
+Added compatibility with Royal Addons, Premium Addons, ElementsKit, and Ultimate Addons. Recommended update for smooth integration.
 
 == Credits ==
 
