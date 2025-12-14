@@ -2,11 +2,11 @@
 /**
  * Plugin Name: Sticky Elementor – Sticky Header, Menu Color After Sticky, Logo Swap & Back to Top Button
  * Description: Make any Elementor header, footer, logo, or section sticky with animations, shrink effects, scroll delay, and responsive controls — no Pro needed.
- * Version: 1.1.13
+ * Version: 1.1.14
  * Author: Bhumi
  * Requires at least: 5.0
  * Requires PHP: 7.2
- * Tested up to: 6.8
+ * Tested up to: 6.9
  * License: GPL2+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: sticky-elementor
