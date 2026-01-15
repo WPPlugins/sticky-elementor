@@ -4,7 +4,7 @@ Tags: sticky, elementor, sticky header, sticky logo,change logo on scroll
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.1.15
+Stable tag: 1.1.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,13 @@ Yes — a support notice control lets you add custom help info, such as a direct
 4. Sticky Button Animations: Work with Essential Addons & Simple Menu Widgets.
 
 == Changelog ==
+
+= 1.1.16 =
+* New: Responsive Device Visibility – Introduced a multi-select device control. You can now choose exactly where the sticky effect appears: Desktop, Tablet, or Mobile.
+* Fix: Content Jump (Zero CLS) – Added a Dynamic Spacer (Placeholder) system. This prevents the content below from "jumping" when the header becomes sticky, ensuring a smooth user experience and better Core Web Vitals.
+* Fix: Inner Container Support – Optimized the fixed-position logic to ensure the sticky effect works flawlessly even when applied to Elementor nested or inner containers.
+* Improvement: Enhanced Admin UI – Updated plugin controls with professional-styled descriptions and instructional icons for a more intuitive editing experience.
+* Performance: Optimized Scroll Logic – Refined JavaScript execution to prevent memory leaks and redundant DOM operations, ensuring high-speed page performance
 
 = 1.1.15 =
 * Improvement: Compatibility With Wordpress.

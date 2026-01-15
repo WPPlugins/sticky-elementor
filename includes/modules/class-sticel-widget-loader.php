@@ -85,6 +85,25 @@ class SticEl_Widget_Loader {
 				'frontend_available' => true,
 			)
 		);
+		$element->add_control(
+            'sticel_sticky_devices',
+            array(
+                'label'              => __( 'Sticky On Devices', 'sticky-elementor' ),
+                'type'               => Controls_Manager::SELECT2,
+                'multiple'           => true,
+                'label_block'        => true,
+                'default'            => array( 'desktop', 'tablet', 'mobile' ),
+                'options'            => array(
+                    'desktop' => __( 'Desktop', 'sticky-elementor' ),
+                    'tablet'  => __( 'Tablet', 'sticky-elementor' ),
+                    'mobile'  => __( 'Mobile', 'sticky-elementor' ),
+                ),
+                'condition'          => array(
+                    'sticel_sticky_enabled' => 'yes',
+                ),
+                'frontend_available' => true,
+            )
+        );
 		$element->add_responsive_control(
 			'hide_on_scroll_down',
 			array(
@@ -94,6 +113,7 @@ class SticEl_Widget_Loader {
 				'label_off'          => __( 'No', 'sticky-elementor' ),
 				'return_value'       => 'yes',
 				'default'            => '',
+				'description'        => '<span class="sticel-help-text">' . __( '<b>Smart Hide:</b> This will hide the header when scrolling down and reveal it instantly when scrolling back up. Perfect for saving screen space!', 'sticky-elementor' ) . '</span>',
 				'frontend_available' => true,
 				'condition'          => array(
 					'sticel_sticky_enabled' => 'yes',
@@ -110,7 +130,8 @@ class SticEl_Widget_Loader {
 				'step'               => 1,
 				'default'            => 0,
 				'frontend_available' => true,
-				'description'        => __( 'Sticky will activate after this scroll value (in px)', 'sticky-elementor' ),
+				'separator' => 'after',
+				'description'        => '<span class="sticel-help-text">' . __( '<b>Sticky Delay:</b> Element will become sticky only after you scroll past this value.', 'sticky-elementor' ) . '</span>',
 				'condition'          => array(
 					'sticel_sticky_enabled' => 'yes',
 					'hide_on_scroll_down!'  => 'yes',
@@ -487,7 +508,7 @@ class SticEl_Widget_Loader {
 					'size' => '',
 					'unit' => 'px',
 				),
-				'description' => __( 'Note: Blur effect works only when the sticky background color has some transparency (e.g., rgba or hex).', 'sticky-elementor' ),
+				'description'        => '<span class="sticel-help-text">' . __( '<b>Note:</b> Blur effect works only when the sticky background color has some transparency (e.g., rgba or hex).', 'sticky-elementor' ) . '</span>',
 				'selectors'   => array(
 					'{{WRAPPER}}.yes-is-sticky' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});',
 				),
@@ -506,7 +527,7 @@ class SticEl_Widget_Loader {
 						'step' => 1,
 					),
 				),
-				'description' => __( 'Use blur effect to give your design an amazing glassy look.', 'sticky-elementor' ),
+				'description'        => '<span class="sticel-help-text">' . __( 'Use blur effect to give your design an amazing glassy look.', 'sticky-elementor' ) . '</span>',
 				'selectors'   => array(
 					'{{WRAPPER}}.yes-is-sticky' => 'filter: hue-rotate({{SIZE}}deg);',
 				),

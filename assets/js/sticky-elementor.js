@@ -7,6 +7,13 @@
         var sticky_settings = $scope.data('settings') || {};
         var sticky_container = $scope[0];
 
+        var activeDevices = sticky_settings.sticel_sticky_devices || ['desktop', 'tablet', 'mobile'];
+        var currentDevice = elementorFrontend.getCurrentDeviceMode();
+
+        if (!activeDevices.includes(currentDevice)) {
+            return;
+        }
+
         if (sticky_settings.sticel_sticky_enabled === 'yes') {
 
             var Admin_offset = 0;
@@ -125,17 +132,17 @@
                 }
 
                 sticky_padding_top = sticky_settings.sticel_sticky_padding?.top ?? '',
-                sticky_padding_left = sticky_settings.sticel_sticky_padding?.left ?? '',
-                sticky_padding_right = sticky_settings.sticel_sticky_padding?.right ?? '',
-                sticky_padding_bottom = sticky_settings.sticel_sticky_padding?.bottom ?? '',
-                sticky_padding_unit = sticky_settings.sticel_sticky_padding.unit ?? 'px';
+                    sticky_padding_left = sticky_settings.sticel_sticky_padding?.left ?? '',
+                    sticky_padding_right = sticky_settings.sticel_sticky_padding?.right ?? '',
+                    sticky_padding_bottom = sticky_settings.sticel_sticky_padding?.bottom ?? '',
+                    sticky_padding_unit = sticky_settings.sticel_sticky_padding.unit ?? 'px';
 
                 sticky_border_r_top = sticky_settings.sticel_sticky_border_reduis?.top ?? '',
-                sticky_border_r_left = sticky_settings.sticel_sticky_border_reduis?.left ?? '',
-                sticky_border_r_right = sticky_settings.sticel_sticky_border_reduis?.right ?? '',
-                sticky_border_r_bottom = sticky_settings.sticel_sticky_border_reduis?.bottom ?? '',
+                    sticky_border_r_left = sticky_settings.sticel_sticky_border_reduis?.left ?? '',
+                    sticky_border_r_right = sticky_settings.sticel_sticky_border_reduis?.right ?? '',
+                    sticky_border_r_bottom = sticky_settings.sticel_sticky_border_reduis?.bottom ?? '',
 
-                sticky_border_r_unit = sticky_settings.sticel_sticky_border_reduis.unit ?? 'px';
+                    sticky_border_r_unit = sticky_settings.sticel_sticky_border_reduis.unit ?? 'px';
 
 
                 sticky_rotate_x = sticky_settings.sticel_rotate_x?.size || 0;
@@ -222,6 +229,8 @@
             var originalOffsetTop = sticky_container.offsetTop + sticky_container.getBoundingClientRect().top + window.scrollY - document.documentElement.scrollTop;
 
 
+            var stickySpacer = null;
+
             function onScrollStickyHandler() {
 
                 var scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -235,6 +244,17 @@
 
                 if (scrollTop > parseInt(stickyDelay)) {
 
+                    if (!stickySpacer) {
+                        stickySpacer = document.createElement('div');
+                        stickySpacer.classList.add('sticel-sticky-placeholder');
+
+                        var containerHeight = sticky_container.offsetHeight;
+                        stickySpacer.style.height = containerHeight + 'px';
+                        stickySpacer.style.width = '100%';
+                        stickySpacer.style.display = 'block';
+
+                        sticky_container.parentNode.insertBefore(stickySpacer, sticky_container);
+                    }
 
                     sticky_container.classList.add('yes-is-sticky');
                     document.body.classList.add('yes-is-sticky');
@@ -246,6 +266,7 @@
                     }
 
                     if (sticky_container.classList.contains('yes-is-sticky')) {
+                        sticky_container.style.position = 'fixed';
                         sticky_container.style.top = sticky_offset + sticky_offset_unit;
 
                         sticky_container.style.padding = sticky_padding_top + sticky_padding_unit + ' ' + sticky_padding_right + sticky_padding_unit + ' ' + sticky_padding_bottom + sticky_padding_unit + ' ' + sticky_padding_left + sticky_padding_unit;
@@ -255,7 +276,6 @@
 
                         sticky_container.style.width = sticky_width + sticky_width_unit;
                         sticky_container.style.backgroundColor = sticky_bg_color;
-
                     }
 
                     if (hide_on_scroll_down) {
@@ -281,28 +301,27 @@
                         img.style.height = shrinkLogoHeight + 'px';
                     });
 
-                    if('yes' === logo_change && imageWidget.length > 0){
-
+                    if ('yes' === logo_change && imageWidget.length > 0) {
                         var sticky_old_logo = sticky_container.querySelector('.sticky-change-logo-old');
                         var sticky_new_logo = sticky_container.querySelector('.sticky-change-logo-new');
-                      
                         sticky_old_logo.style.opacity = '0';
                         sticky_old_logo.style.visibility = 'hidden';
                         sticky_old_logo.style.position = 'absolute';
                         sticky_new_logo.style.opacity = '1';
                         sticky_new_logo.style.visibility = 'visible';
-
                         var imgWidth = sticky_new_logo.getAttribute('width');
                         var imgHeight = sticky_new_logo.getAttribute('height');
-
                         if (imgWidth) sticky_new_logo.style.width = imgWidth + 'px';
                         if (imgHeight) sticky_new_logo.style.height = imgHeight + 'px';
                     }
 
-
-
                 } else {
+                    if (stickySpacer) {
+                        stickySpacer.remove();
+                        stickySpacer = null;
+                    }
 
+                    sticky_container.style.position = '';
                     sticky_container.style.top = '';
                     sticky_container.style.padding = '';
                     sticky_container.style.borderRadius = '';
@@ -340,22 +359,18 @@
                         img.style.height = originalHeight + 'px';
                     });
 
-                    if('yes' === logo_change && imageWidget.length > 0){
-
+                    if ('yes' === logo_change && imageWidget.length > 0) {
                         var sticky_new_logo = sticky_container.querySelector('.sticky-change-logo-new');
                         var sticky_old_logo = sticky_container.querySelector('.sticky-change-logo-old');
-                        
                         sticky_new_logo.style.opacity = '0';
                         sticky_new_logo.style.visibility = 'hidden';
                         sticky_old_logo.style.opacity = '1';
                         sticky_old_logo.style.visibility = 'visible';
                         sticky_old_logo.style.position = 'absolute';
-
                     }
 
                     sticky_container.classList.remove('yes-is-sticky');
                     document.body.classList.remove('yes-is-sticky');
-
                 }
             }
 
