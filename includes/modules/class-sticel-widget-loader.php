@@ -163,7 +163,7 @@ class SticEl_Widget_Loader {
 				'type'               => \Elementor\Controls_Manager::SLIDER,
 				'size_units'         => array( 'px', '%', 'em', 'rem', 'vh' ),
 				'default'            => array(
-					'size' => '',
+					'size' => '0',
 					'unit' => 'px',
 				),
 				'range'              => array(
