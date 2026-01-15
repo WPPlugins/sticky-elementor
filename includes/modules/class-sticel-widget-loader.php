@@ -166,6 +166,20 @@ class SticEl_Widget_Loader {
 					'size' => '0',
 					'unit' => 'px',
 				),
+				'device_args' => array(
+					'tablet' => array(
+						'default' => array(
+							'size' => '0',
+							'unit' => 'px',
+						),
+					),
+					'mobile' => array(
+						'default' => array(
+							'size' => '0',
+							'unit' => 'px',
+						),
+					),
+				),
 				'range'              => array(
 					'px'  => array(
 						'min' => 0,
