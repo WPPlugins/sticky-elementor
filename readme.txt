@@ -1,20 +1,27 @@
 === Sticky Elementor – Sticky Header, Menu Color After Sticky, Logo Swap & Back to Top Button ===
 Contributors: bhumi239
-Tags: sticky, elementor, sticky header, sticky logo,change logo on scroll
+Tags: sticky header, elementor, sticky menu, navigation, header
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.1.18
+Stable tag: 1.1.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Make Elementor headers, sections, and logos sticky with logo swap, scroll effects, animations, and responsive controls. No Pro required.
+Free Sticky Header for Elementor. Features Logo Swap, Shrink Effect, Mobile Sticky Menu, Scroll Blur, and Zero Layout Shift. No Pro Required!
 
 == Description ==
 
-**Sticky Elementor** is a lightweight and powerful plugin that lets you make any Elementor container sticky — including headers, sections, navigation bars, call-to-action blocks, and even logos.
+Are you looking for a **Free Sticky Header for Elementor**? 
+
+**Sticky Elementor** is a high-performance, lightweight plugin designed to add advanced sticky effects to any Elementor container. Whether you want a **Transparent Sticky Header**, a **Sticky Mobile Menu**, or a **Shrink Logo on Scroll** effect, this plugin provides a complete toolkit with zero coding required.
 
 Built for full compatibility with Elementor's **Flexbox container system**, it offers advanced scroll effects, sticky triggers, entrance animations, and responsive visibility.
+
+### 🌟 Why Choose Sticky Elementor?
+* **Zero Layout Shift (CLS Fix):** Our dynamic spacer ensures your content doesn't "jump" when the header becomes sticky, improving your Google Core Web Vitals score.
+* **Mobile-First Design:** Individual sticky controls for Desktop, Tablet, and Mobile.
+* **All-in-One Solution:** Get advanced sticky options, logo swapping, and menu styling in one lightweight package.
 
 ## 🚀 Key Features
 
@@ -31,6 +38,9 @@ Built for full compatibility with Elementor's **Flexbox container system**, it o
 * **Rotation effects (X & Y)** on scroll for dynamic animations.
 * **Responsive controls** for desktop, tablet, and mobile.
 * **Shrink logos** and **change logo color** on scroll.
+* **Glassmorphism Effects:** Add modern Blur (Backdrop Filter) and Transparency effects for a premium look.
+* **Menu & Button Styling:** Change navigation text color and button backgrounds specifically for the sticky state.
+* **Back to Top Button:** Add a smooth-scrolling back to top button with customizable styles.
 * Works seamlessly with popular Elementor addons (Royal Addons, Premium Addons, ElementsKit, Ultimate Addons for Elementor, plus more) ensuring smooth compatibility.
 * Lightweight and optimized with minimal **JS & CSS** for top performance.
 
@@ -45,6 +55,7 @@ Sticky Elementor is fully tested and compatible with popular Elementor addons an
 - **Premium Addons for Elementor** – Sticky effects work smoothly with Nav Menu and Button widgets.  
 - **ElementsKit Elementor Addons** – Fully supports Nav Menu and Button styling after sticky.  
 - **Ultimate Addons for Elementor** – Compatible with Nav Menu widgets and sticky styling.
+- **Flexbox Containers & Templately Templates**
 
 
 ### 👨‍💻 Why Choose Sticky Elementor?
@@ -59,9 +70,15 @@ Sticky Elementor is fully tested and compatible with popular Elementor addons an
 2. Activate the plugin through the ‘Plugins’ screen in WordPress.
 3. Edit any page using Elementor.
 4. Select a container → Go to **Advanced tab → Sticky Settings**.
-5. Enable sticky and customize options like position, animation, logo shrink, etc.
+5. Enable sticky and customize your professional header!
 
 == Frequently Asked Questions ==
+
+= How to create a Sticky Header in Elementor Free? =
+Simply install this plugin, open your Elementor editor, select your header container, and enable "Sticky" under the Advanced tab.
+
+= Can I use different sticky settings for Mobile? =
+Absolutely. Every major setting (Offset, Padding, Background) has responsive controls for Desktop, Tablet, and Mobile.
 
 = Does this plugin work with Elementor’s Flexbox Containers? =
 Yes! It's fully compatible and optimized for the Flexbox system.
@@ -86,6 +103,9 @@ Yes — logo shrink and color filter options are included.
 
 = Can I swap my logo on scroll? =
 Yes — Sticky Elementor now lets you smoothly swap logos on scroll for better branding (e.g., light logo → dark logo).
+
+= Is it lightweight? =
+Yes, it is optimized with minimal JS/CSS to ensure your site stays fast and SEO-friendly.
 
 = Will this affect my site’s performance? =
 Not at all. It uses minimal and optimized JavaScript and CSS.
@@ -113,7 +133,10 @@ Yes — a support notice control lets you add custom help info, such as a direct
 
 == Changelog ==
 
-= 1.1.17 =
+= 1.1.20 =
+* Fix: Performance improvement and optimization.
+
+= 1.1.18 =
 * Fix: Responsive Default top offset value issue fix.
 
 = 1.1.17 =
@@ -258,7 +281,7 @@ Added compatibility with Royal Addons, Premium Addons, ElementsKit, and Ultimate
 
 == Credits ==
 
-Developed by Bhumi
+Developed with ❤️ by Bhumi
 
 == License ==
 
