@@ -4,7 +4,7 @@ Tags: sticky header, elementor, sticky menu, navigation, header
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.1.21
+Stable tag: 1.1.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,9 @@ Yes — a support notice control lets you add custom help info, such as a direct
 4. Sticky Button Animations: Work with Essential Addons & Simple Menu Widgets.
 
 == Changelog ==
+
+= 1.1.22 =
+* Compatibility: Compatibility with Elementor 4.0
 
 = 1.1.21 =
 * Fix: Performance improvement and optimization.
