@@ -2,9 +2,9 @@
 Contributors: bhumi239
 Tags: sticky header, elementor, sticky menu, navigation, header
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 1.1.22
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,7 @@ Sticky Elementor is fully tested and compatible with popular Elementor addons an
 - Lightweight and optimized for performance.
 - Designed with SEO-friendly practices.
 - Regular updates with new features.
+- Compatibility with wordpress 7.0.
 
 == Installation ==
 
@@ -132,6 +133,9 @@ Yes — a support notice control lets you add custom help info, such as a direct
 4. Sticky Button Animations: Work with Essential Addons & Simple Menu Widgets.
 
 == Changelog ==
+
+= 1.2.0 =
+* Compatibility: Compatibility with wordpress 7.0
 
 = 1.1.22 =
 * Compatibility: Compatibility with Elementor 4.0
