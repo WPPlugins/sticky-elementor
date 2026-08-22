@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sticky Elementor – Sticky Header, Menu Color After Sticky, Logo Swap & Back to Top Button
  * Description: Free Sticky Header for Elementor. Features Logo Swap, Shrink Effect, Mobile Sticky Menu, Scroll Blur, and Zero Layout Shift. No Pro Required!
- * Version: 1.2.2
+ * Version: 1.2.3
  * Author: Bhumi
  * Requires at least: 5.0
  * Requires PHP: 7.2
