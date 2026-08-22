@@ -2,9 +2,9 @@
 Contributors: bhumi239
 Tags: sticky header, elementor, sticky menu, navigation, header
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,7 +134,7 @@ Yes — a support notice control lets you add custom help info, such as a direct
 
 == Changelog ==
 
-= 1.2.3 = 
+= 1.2.4 = 
 * Update : WordPress Version Compatibility .
 
 = 1.2.2 =
